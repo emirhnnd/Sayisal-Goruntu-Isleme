@@ -1,0 +1,9 @@
+GÜÇLENDİRİLMİŞ EĞİTİM SETİ: 11808 eğitim görüntüsü (önceki 9721); val ve test etiketleri birebir aynı
+  SeaClear fotoğraf: 2518
+  kopya: deniz kabuğu: 410
+  kopya: zayıf atık türü: 1688
+  atılan Marsilya karesi: 1431
+  Marsilya videosu: 718
+  TrashCan: 5054
+  kopya: TrashCan canlı: 1420
+  kutu: atık 16374, canlı 15750, robot 3390

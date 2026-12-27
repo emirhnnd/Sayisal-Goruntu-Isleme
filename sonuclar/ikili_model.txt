@@ -1,0 +1,6 @@
+İKİLİ MODEL (EK 10): m_guclu + m_atik | merkez ölçütü | eşik doğrulamada canlı→atık <= %2 ile seçildi
+  m_guclu         (eşik 0.45): val: yakalama %48.2, kesinlik %83.5, canlı→atık %1.9 | test: yakalama %53.1, kesinlik %77.6, canlı→atık %1.1 | sınav: yakalama %11.7, kesinlik %95.8, canlı→atık %0.0 | ortalama %30.0
+  m_atik          (eşik 0.45): val: yakalama %40.5, kesinlik %79.3, canlı→atık %1.8 | test: yakalama %53.3, kesinlik %72.8, canlı→atık %1.8 | sınav: yakalama %34.3, kesinlik %90.8, canlı→atık %0.2 | ortalama %37.4
+  ikisi birlikte  (eşik 0.55): val: yakalama %49.8, kesinlik %80.4, canlı→atık %1.9 | test: yakalama %55.3, kesinlik %73.3, canlı→atık %1.4 | sınav: yakalama %33.0, kesinlik %92.8, canlı→atık %0.1 | ortalama %41.4
+  hız (iki model + birleştirme): 38 FPS, p95 38.5 ms
+KARAR (EK 10): son sistem = m_guclu + m_atik birlikte

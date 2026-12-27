@@ -1,0 +1,23 @@
+NESNE DÜZEYİNDE DEĞERLENDİRME | model uc_son_art_m | ByteTrack | eşik 0.5 (doğrulamada sabitlendi) | K = 3 kare | merkez ölçütü | ayarlar sonuçlar görülmeden sabitlendi
+Videolar test kümesinden; izleme ayarları bu videolarda ayarlanmadı. Etiketlenmemiş atıklar iz kesinliğini düşürür.
+
+Cam1_16_33_38_10_11_2020 (525 kare)
+  atık nesnesi yakalama       : %14.3 (1/7)   | en az 3 kare görünenler: %25.0 (1/4)
+  doğrulanmış atık izi kesinliği: %20.0 (1/5)
+  canlı nesnesi → atık        : –
+  kare düzeyi (karşılaştırma) : yakalama %32.2 (170/528) | kesinlik %74.9 (170/227)
+  ilk fark etme (medyan)      : 1 kare | atık nesnesi görünme süresi (medyan): 40 kare
+
+Cam1_16_28_15_10_11_2020 (278 kare)
+  atık nesnesi yakalama       : %1.4 (1/73)   | en az 3 kare görünenler: %100.0 (1/1)
+  doğrulanmış atık izi kesinliği: %25.0 (1/4)
+  canlı nesnesi → atık        : –
+  kare düzeyi (karşılaştırma) : yakalama %64.2 (172/268) | kesinlik %57.9 (172/297)
+  ilk fark etme (medyan)      : 0 kare | atık nesnesi görünme süresi (medyan): 1 kare
+
+TOPLAM (803 kare)
+  atık nesnesi yakalama       : %2.5 (2/80)   | en az 3 kare görünenler: %40.0 (2/5)
+  doğrulanmış atık izi kesinliği: %22.2 (2/9)
+  canlı nesnesi → atık        : –
+  kare düzeyi (karşılaştırma) : yakalama %43.0 (342/796) | kesinlik %65.3 (342/524)
+

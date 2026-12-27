@@ -1,0 +1,6 @@
+Ortam: sis   örnek: 1530
+yöntem                PSNR    SSIM
+ham                  13.87   0.717
+dcp                  17.84   0.841
+grayworld_clahe      13.95   0.735
+oracle               52.65   0.996

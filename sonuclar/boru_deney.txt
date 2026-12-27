@@ -1,0 +1,14 @@
+EKSİK ETİKET DÜZELTME (EK 16) | hücre: yakalama / kesinlik / canlı→atık (%) | eşik doğrulamada aynı kuralla
+ETİKET DÜZELTME (EK 16): 232 eğitim karesine 486 atık kutusu eklendi, zaten etiketli olduğu için atlanan 8, su bozulmalı kopya 232 | eğitim görüntüsü 11808 -> 12040 | doğrulama ve test etiketleri birebir aynı
+
+  sistem                            eşik            doğrulama        SeaClear test        SeaClear uzak        TrashCan test           yeni sahne
+  şimdiki: m_guclu + m_atik         0.55    49.8 / 80.4 / 1.9    55.3 / 73.3 / 1.4    50.3 / 67.8 / 1.1    54.2 / 75.5 / 9.3    33.0 / 92.8 / 0.1
+  düzeltilmiş: m_duzelt + m_atik    0.50    48.3 / 78.5 / 2.0    56.9 / 59.4 / 1.6    52.0 / 51.6 / 1.3   55.7 / 75.7 / 10.2    36.3 / 91.3 / 0.2
+  fark (yakalama, düzeltilmiş − şimdiki): doğrulama -1.5 [-6.0; +2.5] | SeaClear test +1.6 [+0.4; +2.8]* | SeaClear uzak +1.8 [+0.3; +3.1]* | TrashCan test +1.5 [-1.1; +4.7] | yeni sahne +3.4 [+1.6; +5.5]*
+  fark (kesinlik, düzeltilmiş − şimdiki): doğrulama -1.9 [-5.5; +0.9] | SeaClear test -13.9 [-20.7; -1.8]* | SeaClear uzak -16.2 [-22.0; -1.6]* | TrashCan test +0.3 [-2.8; +2.9] | yeni sahne -1.5 [-3.6; +0.3]
+
+Tanı (etiketi olmayan alttaki boru, test videosunun 130-184. kareleri, 55 kare; başarı ölçüsü DEĞİL, aynı boru eğitim videosunda da var):
+  şimdiki: m_guclu + m_atik       : 0/55 karede bulundu
+  düzeltilmiş: m_duzelt + m_atik  : 24/55 karede bulundu
+
+KARAR (EK 16): doğrulama + yeni sahne ortalama yakalaması 41.4 -> 42.3 (en fazla 1 puan düşebilir), TrashCan canlı→atık 9.3 -> 10.2 (en fazla 1 puan artabilir): düzeltilmiş sürüm KULLANILABİLİR (--duzelt)

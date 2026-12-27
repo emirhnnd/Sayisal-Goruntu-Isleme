@@ -1,0 +1,17 @@
+Model: runs/detect/fiziksel/weights/best.pt | veri: trashcan_yolo_fiziksel/test | 1021 görüntü | IoU ≥ 0,5
+
+Güven eşiği 0.25
+  Atık yakalama                   40.4 %
+  Yanlış toplama (canlı/bitki)     4.2 %
+  Atık kesinliği                  61.0 %
+  Gerçek atık / canlı-bitki kutusu  874 / 550
+  Robot parçası atık sanıldı        6
+  Hiçbir nesneye denk gelmeyen atık alarmı  197 (0.19 / görüntü)
+
+Güven eşiği 0.50
+  Atık yakalama                   32.2 %
+  Yanlış toplama (canlı/bitki)     0.4 %
+  Atık kesinliği                  77.0 %
+  Gerçek atık / canlı-bitki kutusu  874 / 550
+  Robot parçası atık sanıldı        2
+  Hiçbir nesneye denk gelmeyen atık alarmı  80 (0.08 / görüntü)

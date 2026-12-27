@@ -1,0 +1,19 @@
+EK: SeaClear2.0 eklemenin etkisi
+Her model kendi DOĞRULAMA eşiğiyle | merkez ölçütü | eşleştirilmiş bootstrap, grup düzeyinde, %95 aralık
+Sonuç model seçimini etkilemez. Tek eğitim tohumu: aralıklar eğitim rastgeleliğini kapsamaz, sonuç keşifseldir.
+
+=== BİRİNCİL: doğrulama kümesi ===
+YOLO26m, 640, güçlendirilmiş + SeaClear2.0 (eşik 0.50): yakalama %44.3 [31.8; 57.6] | kesinlik %77.4 [64.9; 89.4] | canlı→atık %1.9 [0.6; 3.5] | boş/gör 0.14 [0.05; 0.22] | atıksız FP/gör 0.21 [0.07; 0.45]
+YOLO26m, 640, güçlendirilmiş eğitim seti (eşik 0.45): yakalama %48.2 [39.3; 56.8] | kesinlik %83.5 [74.9; 89.7] | canlı→atık %1.9 [0.8; 3.1] | boş/gör 0.09 [0.05; 0.17] | atıksız FP/gör 0.23 [0.12; 0.40]
+Fark (SeaClear2.0'lı − SeaClear2.0'sız), puan; * = aralık sıfırı içermiyor:
+  atık yakalama (doğrulama eşiklerinde)      : -3.9 [-12.5; +3.4]
+  canlıyı atık sanma (doğrulama eşiklerinde) : +0.0 [-0.8; +0.9]
+  eğri karşılaştırması, canlı ≤ %2 iken en yüksek yakalama: -3.9 [-14.5; +6.3]
+
+=== İKİNCİL (önceden bildirilmiş): test kümesi ===
+YOLO26m, 640, güçlendirilmiş + SeaClear2.0 (eşik 0.50): yakalama %53.1 [43.2; 65.2] | kesinlik %76.1 [66.1; 88.5] | canlı→atık %1.5 [0.5; 2.9] | boş/gör 0.21 [0.09; 0.30] | atıksız FP/gör 0.22 [0.07; 0.54]
+YOLO26m, 640, güçlendirilmiş eğitim seti (eşik 0.45): yakalama %53.1 [42.7; 65.6] | kesinlik %77.6 [66.7; 89.5] | canlı→atık %1.1 [0.6; 1.7] | boş/gör 0.19 [0.09; 0.31] | atıksız FP/gör 0.23 [0.10; 0.35]
+Fark (SeaClear2.0'lı − SeaClear2.0'sız), puan; * = aralık sıfırı içermiyor:
+  atık yakalama (doğrulama eşiklerinde)      : +0.1 [-2.0; +2.0]
+  canlıyı atık sanma (doğrulama eşiklerinde) : +0.4 [-0.6; +1.8]
+  eğri karşılaştırması, canlı ≤ %2 iken en yüksek yakalama: -3.0 [-7.0; +5.6]

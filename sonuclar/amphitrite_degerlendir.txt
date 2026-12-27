@@ -1,0 +1,26 @@
+Amphitrite v1.0 (JAMSTEC hariç) | 904 görüntü, 22 kaynak | merkez ölçütü | bootstrap: kaynak düzeyinde, 2000 tekrar, %95 aralık; * = sıfırı içermiyor
+Gerçek kutular: atık 431, canlı 3482
+
+=== bistrina dışarıda bırakılarak eğitilen modeller ===
+                             eşik 0,25: yakalama  kesinlik  boş/gör.  canlı→atık | canlı≤%2 yakalama canlı≤%5 yakalama | atıksız gör. FP/gör.
+16 sınıf, ham                               12.3       6.9      0.49         7.8 |               1.4               6.0 |                 0.92
+3 sınıf, ham                                17.2      11.0      0.38         7.5 |               3.2              10.9 |                 0.71
+3 sınıf, fiziksel artırma                   14.2       9.7      0.34         7.5 |               4.4               9.3 |                 0.72
+  (atıksız görüntü sayısı: 687; eşik 0,25)
+  Farklar (en yüksek yakalama, aynı canlı hata sınırında):
+    3 sınıf, ham − 16 sınıf, ham: canlı≤%2:  +1.9 [ -0.6,  +6.3]  | canlı≤%5:  +4.9 [ +0.3, +10.2]*
+    3 sınıf, fiziksel artırma − 3 sınıf, ham: canlı≤%2:  +1.2 [ -1.8,  +4.7]  | canlı≤%5:  -1.6 [ -5.4,  +6.5] 
+    3 sınıf, fiziksel artırma − 16 sınıf, ham: canlı≤%2:  +3.0 [ -0.6,  +8.8]  | canlı≤%5:  +3.2 [ -0.2, +12.6] 
+
+=== lokrum dışarıda bırakılarak eğitilen modeller ===
+                             eşik 0,25: yakalama  kesinlik  boş/gör.  canlı→atık | canlı≤%2 yakalama canlı≤%5 yakalama | atıksız gör. FP/gör.
+16 sınıf, ham                                3.9       9.3      0.08         2.8 |               2.1               5.8 |                 0.21
+3 sınıf, ham                                 8.1      12.7      0.11         4.0 |               3.0              10.2 |                 0.32
+3 sınıf, fiziksel artırma                    5.6      14.6      0.06         2.6 |               5.3              10.0 |                 0.18
+  (atıksız görüntü sayısı: 687; eşik 0,25)
+  Farklar (en yüksek yakalama, aynı canlı hata sınırında):
+    3 sınıf, ham − 16 sınıf, ham: canlı≤%2:  +0.9 [ -1.0,  +7.5]  | canlı≤%5:  +4.4 [ -2.8, +10.2] 
+    3 sınıf, fiziksel artırma − 3 sınıf, ham: canlı≤%2:  +2.3 [ -4.3,  +4.3]  | canlı≤%5:  -0.2 [ -8.9,  +3.5] 
+    3 sınıf, fiziksel artırma − 16 sınıf, ham: canlı≤%2:  +3.2 [ -0.8,  +6.5]  | canlı≤%5:  +4.2 [ -6.2,  +6.8] 
+
+Not: Amphitrite etiketleri kendi ekibinin; etiketsiz atık/canlı olabilir (boş alarm biraz şişebilir). Kesikli = 16 sınıf, düz = 3 sınıf.

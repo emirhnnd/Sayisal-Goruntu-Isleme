@@ -1,0 +1,17 @@
+Model: runs/detect/gwclahe/weights/best.pt | veri: trashcan_yolo_grayworld_clahe/test | 1021 görüntü | IoU ≥ 0,5
+
+Güven eşiği 0.25
+  Atık yakalama                   43.9 %
+  Yanlış toplama (canlı/bitki)    11.8 %
+  Atık kesinliği                  58.4 %
+  Gerçek atık / canlı-bitki kutusu  874 / 550
+  Robot parçası atık sanıldı        12
+  Hiçbir nesneye denk gelmeyen atık alarmı  196 (0.19 / görüntü)
+
+Güven eşiği 0.50
+  Atık yakalama                   31.8 %
+  Yanlış toplama (canlı/bitki)     6.7 %
+  Atık kesinliği                  70.4 %
+  Gerçek atık / canlı-bitki kutusu  874 / 550
+  Robot parçası atık sanıldı        0
+  Hiçbir nesneye denk gelmeyen atık alarmı  80 (0.08 / görüntü)

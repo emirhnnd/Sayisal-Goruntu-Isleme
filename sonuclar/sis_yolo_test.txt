@@ -1,0 +1,10 @@
+RTTS (gerçek sis) | 4322 fotoğraf | AP50 (%) | giriş 640
+model      mAP50    person   bicycle       car motorbike       bus
+hazır       69.6      87.4      67.6      76.1      67.7      49.3
+temiz       64.1      85.6      62.1      66.2      62.3      44.4
+sisli       67.7      85.8      67.2      69.5      66.7      49.2
+fark sisli − hazır: -1.9 puan [-2.7; -1.2]
+fark sisli − temiz: +3.6 puan [+2.7; +4.4]
+fark temiz − hazır: -5.5 puan [-6.3; -4.6]
+EK 20 KARARI: sisle eğitim ölçütü sağlamadı
+Sisli yol videosunda aracı ilk görme anı: hazır 20.02 sn | temiz 20.02 sn | sisli 16.72 sn

@@ -1,0 +1,8 @@
+ATIK AĞIRLIKLI SET: 10468 eğitim görüntüsü (tabanda 12170); val ve test etiketleri birebir aynı
+  özgün: 8471
+  çıkarılan kopya: 2558
+  kalan kopya: 1141
+  yeni kopya: SeaClear: 216
+  yeni kopya: SeaClear2.0: 218
+  yeni kopya: TrashCan: 422
+  kutu: atık 21023, canlı 12675, robot 2998 | atık/canlı 1.66

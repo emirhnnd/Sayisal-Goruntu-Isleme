@@ -1,0 +1,19 @@
+ATIK AĞIRLIKLI EĞİTİM | YOLO26m 640, aynı eğitim ayarları (EK 7).
+Her model kendi DOĞRULAMA eşiğiyle | merkez ölçütü | eşleştirilmiş bootstrap, grup düzeyinde, %95 aralık
+Son model kararı bu dosyada verilmez: python src/seaclear2_test.py --sinav --model m_atik (EK 7). Tek eğitim tohumu.
+
+=== BİRİNCİL: doğrulama kümesi ===
+YOLO26m, 640, atık ağırlıklı + SeaClear2.0 baş bölümü (eşik 0.45): yakalama %40.5 [27.3; 54.6] | kesinlik %79.3 [68.7; 87.9] | canlı→atık %1.8 [0.7; 3.8] | boş/gör 0.11 [0.05; 0.19] | atıksız FP/gör 0.20 [0.07; 0.44]
+YOLO26m, 640, güçlendirilmiş eğitim seti (eşik 0.45): yakalama %48.2 [39.3; 56.8] | kesinlik %83.5 [74.9; 89.7] | canlı→atık %1.9 [0.8; 3.1] | boş/gör 0.09 [0.05; 0.17] | atıksız FP/gör 0.23 [0.12; 0.40]
+Fark (atik − guclu), puan; * = aralık sıfırı içermiyor:
+  atık yakalama (doğrulama eşiklerinde)      : -7.7 [-17.4; +0.9]
+  canlıyı atık sanma (doğrulama eşiklerinde) : -0.1 [-1.2; +1.4]
+  eğri karşılaştırması, canlı ≤ %2 iken en yüksek yakalama: -7.7 [-22.7; +5.7]
+
+=== İKİNCİL (önceden bildirilmiş): test kümesi ===
+YOLO26m, 640, atık ağırlıklı + SeaClear2.0 baş bölümü (eşik 0.45): yakalama %53.3 [43.4; 65.7] | kesinlik %72.8 [62.3; 88.0] | canlı→atık %1.8 [0.5; 3.5] | boş/gör 0.25 [0.09; 0.34] | atıksız FP/gör 0.22 [0.06; 0.60]
+YOLO26m, 640, güçlendirilmiş eğitim seti (eşik 0.45): yakalama %53.1 [42.7; 65.6] | kesinlik %77.6 [66.7; 89.5] | canlı→atık %1.1 [0.6; 1.7] | boş/gör 0.19 [0.09; 0.31] | atıksız FP/gör 0.23 [0.10; 0.35]
+Fark (atik − guclu), puan; * = aralık sıfırı içermiyor:
+  atık yakalama (doğrulama eşiklerinde)      : +0.2 [-1.1; +1.4]
+  canlıyı atık sanma (doğrulama eşiklerinde) : +0.7 [-0.6; +2.5]
+  eğri karşılaştırması, canlı ≤ %2 iken en yüksek yakalama: -3.6 [-13.0; +3.1]

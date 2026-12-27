@@ -1,0 +1,3 @@
+ham       n= 16 | atık-etiketsiz % 75.0 | kutu kaymış %  0.0 | zemin % 12.5 | başka %  0.0 | emin değil % 12.5 | tüm karelerde 170 eşleşmeyen -> tahmini gerçek yanlış alarm 21–42
+gwclahe   n= 27 | atık-etiketsiz % 29.6 | kutu kaymış %  0.0 | zemin % 37.0 | başka %  3.7 | emin değil % 29.6 | tüm karelerde 246 eşleşmeyen -> tahmini gerçek yanlış alarm 100–173
+fiziksel  n= 35 | atık-etiketsiz % 28.6 | kutu kaymış %  0.0 | zemin % 11.4 | başka % 28.6 | emin değil % 31.4 | tüm karelerde 323 eşleşmeyen -> tahmini gerçek yanlış alarm 129–231

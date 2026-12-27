@@ -1,0 +1,30 @@
+SEÇİCİ ONARIM | veri: trashcan | güven ≥ 0.50 | net fayda = doğru atık − 2 × (canlı + robot atık sanma)
+Doğrulama (1137 görüntü): ortalama t dağılımı  %10 0.785 | medyan 0.850 | %90 0.896
+Doğrulamada τ taraması (onarılan oran -> net fayda):  0%:264  5%:266  10%:265  15%:267  20%:261  25%:260  30%:259  35%:261  40%:265  45%:275  50%:282  55%:287  60%:288  65%:286  70%:288  75%:291  80%:295  85%:301  90%:299  95%:299  100%:294
+SEÇİLEN τ = 0.888  (doğrulamada; testte değiştirilmedi)
+
+Test: ortalama t  %10 0.812 | medyan 0.860 | %90 0.892
+
+--- Test | güven ≥ 0.50 | 1021 görüntü, 38 grup | seçici onarım görüntülerin %85.9'ine uygulandı
+Koşul                   Yakalama   Canlı  Kesinlik  Net fayda
+Ham                        30.2%    5.1%     73.5%        206
+GW+CLAHE                   31.8%    6.7%     70.4%        204
+Fiziksel (hep)             32.2%    0.4%     77.0%        273
+Seçici (τ=0.888)           32.3%    0.4%     78.6%        274
+Fark, 95 % bootstrap aralığı (yakalama / canlı / kesinlik yüzde puan; net fayda adet):
+  Seçici − Ham       yakal. [-4.5, +10.1]   canlı [-12.2, +0.0]   kesin. [-7.7, +20.5]   net [-26.0, +194.0] 
+  Seçici − Fiziksel  yakal. [-0.6, +0.8]   canlı [-0.8, +0.4]   kesin. [-0.9, +4.7]   net [-8.0, +11.0] 
+  (* = aralık 0'ı içermiyor, fark anlamlı)
+
+SeaClear (eğitimsiz, τ TrashCan'den): ortalama t  %10 0.347 | medyan 0.485 | %90 0.573
+
+--- SeaClear (eğitimsiz, τ TrashCan'den) | güven ≥ 0.50 | 7601 görüntü, 64 grup | seçici onarım görüntülerin %100.0'ine uygulandı
+Koşul                   Yakalama   Canlı  Kesinlik  Net fayda
+Ham                         2.0%    0.2%     38.6%        185
+GW+CLAHE                    1.5%    0.1%     26.5%        106
+Fiziksel (hep)              1.8%    0.1%     19.8%        183
+Seçici (τ=0.888)            1.8%    0.1%     19.8%        183
+Fark, 95 % bootstrap aralığı (yakalama / canlı / kesinlik yüzde puan; net fayda adet):
+  Seçici − Ham       yakal. [-1.2, +0.7]   canlı [-0.3, +0.1]   kesin. [-30.7, +4.0]   net [-122.0, +119.0] 
+  Seçici − Fiziksel  yakal. [+0.0, +0.0]   canlı [+0.0, +0.0]   kesin. [+0.0, +0.0]   net [+0.0, +0.0] 
+  (* = aralık 0'ı içermiyor, fark anlamlı)

@@ -1,0 +1,32 @@
+TEST ETİKETİ TAMAMLAMA (EK 18) | hücre: yakalama / kesinlik / canlı→atık (%) | merkez ölçütü, eşikler değişmedi: şimdiki 0.55, düzeltilmiş 0.50
+Eklenen kutu 1295 (674 karede), veri setinde zaten etiketli olduğu için atlanan 0 | çöp değil denen nesne: sag_orta, tumsek, vparca
+
+  etiket       sistem               SeaClear, tümü         SeaClear, uzak         video 16_28_15         video 16_33_38
+  özgün        şimdiki           55.3 / 73.3 / 1.4      50.3 / 67.8 / 1.1      70.9 / 56.0 / 0.0      34.1 / 49.6 / 0.0
+  özgün        düzeltilmiş       56.9 / 59.4 / 1.6      52.0 / 51.6 / 1.3      70.9 / 42.4 / 0.0      36.6 / 26.7 / 0.0
+  tamamlanmış  şimdiki           44.1 / 86.7 / 1.4      38.5 / 86.6 / 1.1      51.1 / 92.3 / 0.0      22.1 / 90.1 / 0.0
+  tamamlanmış  düzeltilmiş       52.5 / 81.4 / 1.6      48.6 / 80.5 / 1.3      70.6 / 96.4 / 0.0      34.8 / 71.1 / 0.0
+
+  fark, özgün etiket (yakalama, düzeltilmiş − şimdiki): SeaClear, tümü +1.6 [+0.5; +2.8]* | SeaClear, uzak +1.8 [+0.3; +3.1]*
+  fark, özgün etiket (kesinlik, düzeltilmiş − şimdiki): SeaClear, tümü -13.9 [-20.7; -1.9]* | SeaClear, uzak -16.2 [-22.2; -1.4]*
+  fark, tamamlanmış etiket (yakalama, düzeltilmiş − şimdiki): SeaClear, tümü +8.5 [+1.0; +12.1]* | SeaClear, uzak +10.1 [+1.1; +13.6]*
+  fark, tamamlanmış etiket (kesinlik, düzeltilmiş − şimdiki): SeaClear, tümü -5.3 [-12.1; +1.3] | SeaClear, uzak -6.2 [-13.7; +2.4]
+
+Videoda gösterilen kutular (zamansal doğrulama 3/5, yakalama / kesinlik):
+  16_28_15 şimdiki                   : özgün 70.1 / 58.4 | tamamlanmış 50.8 / 96.6
+  16_28_15 düzeltilmiş               : özgün 70.1 / 44.2 | tamamlanmış 68.3 / 98.4
+  16_28_15 düzeltilmiş + histerezis  : özgün 70.1 / 40.0 | tamamlanmış 75.0 / 97.7
+  16_33_38 şimdiki                   : özgün 33.1 / 56.8 | tamamlanmış 20.4 / 98.1
+  16_33_38 düzeltilmiş               : özgün 34.8 / 30.8 | tamamlanmış 30.3 / 74.9
+  16_33_38 düzeltilmiş + histerezis  : özgün 37.7 / 27.4 | tamamlanmış 37.3 / 75.9
+
+Eklenen nesneler (kutunun içine düşen atık tahmini olan kare / etiketli kare):
+  alt_boru    16_28_15: şimdiki 0/135, düzeltilmiş 81/135
+  ust_lastik  16_28_15: şimdiki 123/133, düzeltilmiş 129/133
+  gomulu      16_28_15: şimdiki 0/45, düzeltilmiş 32/45
+  parca       16_28_15: şimdiki 0/31, düzeltilmiş 0/31
+  halka       16_33_38: şimdiki 1/285, düzeltilmiş 136/285
+  sol_lastik  16_33_38: şimdiki 33/354, düzeltilmiş 71/354
+  sag_lastik  16_33_38: şimdiki 58/180, düzeltilmiş 57/180
+  yesil       16_33_38: şimdiki 55/88, düzeltilmiş 57/88
+  beyaz       16_33_38: şimdiki 0/44, düzeltilmiş 0/44

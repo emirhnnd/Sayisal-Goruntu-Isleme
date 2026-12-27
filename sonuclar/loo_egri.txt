@@ -1,0 +1,13 @@
+Ödünleşim eğrileri (merkez ölçütü) | eşik 0,05 -> 0,90 | bootstrap: çekim grubu, 2000 tekrar, %95 aralık; * = sıfırı içermiyor
+
+=== lokrum (11 çekim grubu) ===
+  Ham             canlı≤%2: yakalama  11.3 | canlı≤%5: yakalama  11.3
+  GW+CLAHE        canlı≤%2: yakalama  19.4 (fark [-4.1, +13.6] ) | canlı≤%5: yakalama  19.4 (fark [-1.5, +13.9] )
+  Fiziksel onarım canlı≤%2: yakalama  21.9 (fark [+0.7, +19.9]*) | canlı≤%5: yakalama  21.9 (fark [+0.7, +19.6]*)
+
+=== bistrina (39 çekim grubu) ===
+  Ham             canlı≤%2: yakalama  15.7 | canlı≤%5: yakalama  29.2
+  GW+CLAHE        canlı≤%2: yakalama  20.7 (fark [+0.2, +10.2]*) | canlı≤%5: yakalama  34.6 (fark [-2.2, +10.0] )
+  Fiziksel onarım canlı≤%2: yakalama  18.4 (fark [-0.7, +8.1] ) | canlı≤%5: yakalama  27.3 (fark [-6.1, +5.7] )
+
+Okuma: eğriler üst üste biniyorsa yöntem yalnızca eşiği kaydırıyor. Sol-üstte kalan eğri daha iyi (aynı canlı hatasında daha çok yakalama). Etiketler: eşik 0,05 ve 0,25 noktaları.

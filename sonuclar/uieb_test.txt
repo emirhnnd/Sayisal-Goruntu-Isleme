@@ -1,0 +1,16 @@
+UIEB (gerçek sualtı) | 890 çift + 60 challenging | uzun kenar en çok 640 | ağ gerçek veri görmedi | ayarlar sonuçlar görülmeden sabitlendi
+
+yöntem                  PSNR    SSIM   UCIQE    UIQM | zor UCIQE  zor UIQM
+ham                    17.40   0.766   0.332   2.646 |     0.318     1.940
+dcp                    15.07   0.725   0.385   3.157 |     0.374     2.986
+grayworld_clahe        17.67   0.818   0.332   2.929 |     0.286     2.232
+fiziksel (karışık)     15.79   0.739   0.436   2.832 |     0.386     2.807
+fiziksel (sualtı)      16.40   0.782   0.398   2.980 |     0.376     2.968
+(referansın kendisi)       –       –   0.397   3.026 |
+
+Eşleştirilmiş farklar (aynı görüntüde; %95 aralık; * = anlamlı):
+  fiziksel (karışık) − ham               : PSNR -1.61 [-1.95; -1.28]*  SSIM -0.027 [-0.036; -0.019]*
+  fiziksel (karışık) − dcp               : PSNR +0.72 [+0.40; +1.05]*  SSIM +0.014 [+0.004; +0.023]*
+  fiziksel (karışık) − grayworld_clahe   : PSNR -1.88 [-2.18; -1.58]*  SSIM -0.080 [-0.091; -0.069]*
+  fiziksel (karışık) − fiziksel (sualtı) : PSNR -0.61 [-0.78; -0.43]*  SSIM -0.043 [-0.050; -0.037]*
+  fiziksel (karışık), ham görüntüye göre PSNR'yi artırdığı görüntü oranı: %37.9

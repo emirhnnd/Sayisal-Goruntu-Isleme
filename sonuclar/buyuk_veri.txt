@@ -1,0 +1,4 @@
+BÜYÜK MODEL PAKETİ (EK 21): 10700 eğitim (10468 taban + 232 kopya), 2233 doğrulama görüntüsü
+  etiketi tamamlanan kare: 232, tabanda değişen görüntü: 232, eklenen kutu: 486
+  kutu: atık 22268, canlı 12675, robot 2998
+  veri/uc_son_buyuk.zip: 1.09 GB | test ve sınav kareleri pakette yok, doğrulama etiketleri aynı

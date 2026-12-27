@@ -1,0 +1,21 @@
+BÜYÜK MODEL (EK 21) | hücre: yakalama / kesinlik / canlı→atık (%) | eşik doğrulamada aynı kuralla | demo videosu: histerezis, tamamlanmış etiket
+  sistem                             eşik   FPS             doğrulama        SeaClear özgün  SeaClear tamamlanmış              TrashCan            yeni sahne          demo videosu
+  son sistem (m_guclu + m_atik)      0.55  23.2     49.8 / 80.4 / 1.9     55.3 / 73.3 / 1.4     44.1 / 86.7 / 1.4     54.2 / 75.5 / 9.3     33.0 / 92.8 / 0.1     51.5 / 95.7 / 0.0
+  düzeltilmiş (m_duzelt + m_atik)    0.50  22.9     48.3 / 78.5 / 2.0     56.9 / 59.4 / 1.6     52.5 / 81.4 / 1.6    55.7 / 75.7 / 10.2     36.3 / 91.3 / 0.2     75.0 / 97.7 / 0.0
+  büyük model (YOLO26x, tek)         0.05  32.7     61.4 / 65.2 / 1.7     61.8 / 48.2 / 1.8     62.6 / 72.4 / 1.8    66.0 / 67.4 / 10.9     48.6 / 73.3 / 0.5     77.8 / 98.1 / 0.0
+  kontrol (YOLO26m, aynı veri)       0.30  45.2     52.5 / 75.4 / 1.8     56.8 / 55.8 / 1.7     54.4 / 79.4 / 1.7    57.2 / 71.3 / 12.0     49.6 / 80.7 / 0.3     78.4 / 86.2 / 0.0
+
+büyük model (YOLO26x, tek) − son sistem (m_guclu + m_atik), fark (puan) ve %95 aralık (* sıfırı içermez):
+  yakalama: doğrulama +11.6 [+8.2; +14.5]* | SeaClear özgün +6.5 [+3.7; +9.7]* | SeaClear tamamlanmış +18.5 [+5.9; +24.9]* | TrashCan +11.8 [+3.6; +21.1]* | yeni sahne +15.6 [+9.5; +22.1]*
+  kesinlik: doğrulama -15.3 [-24.3; -6.3]* | SeaClear özgün -25.2 [-30.0; -16.8]* | SeaClear tamamlanmış -14.3 [-21.2; -9.5]* | TrashCan -8.1 [-16.2; -0.9]* | yeni sahne -19.4 [-25.5; -15.1]*
+
+büyük model (YOLO26x, tek) − kontrol (YOLO26m, aynı veri), fark (puan) ve %95 aralık (* sıfırı içermez):
+  yakalama: doğrulama +8.9 [+5.5; +11.6]* | SeaClear özgün +5.0 [+1.6; +9.0]* | SeaClear tamamlanmış +8.2 [+1.3; +13.1]* | TrashCan +8.8 [+3.3; +15.3]* | yeni sahne -1.0 [-7.2; +5.9]
+  kesinlik: doğrulama -10.2 [-16.6; -2.6]* | SeaClear özgün -7.6 [-15.7; -1.2]* | SeaClear tamamlanmış -7.0 [-16.1; -1.1]* | TrashCan -3.9 [-12.7; +4.6] | yeni sahne -7.4 [-11.3; -3.4]*
+
+kontrol (YOLO26m, aynı veri) − son sistem (m_guclu + m_atik), fark (puan) ve %95 aralık (* sıfırı içermez):
+  yakalama: doğrulama +2.7 [-0.4; +6.3] | SeaClear özgün +1.5 [-0.6; +4.1] | SeaClear tamamlanmış +10.4 [+1.4; +16.4]* | TrashCan +3.0 [-1.8; +8.3] | yeni sahne +16.6 [+12.4; +21.0]*
+  kesinlik: doğrulama -5.1 [-8.5; -1.7]* | SeaClear özgün -17.6 [-23.0; -4.0]* | SeaClear tamamlanmış -7.3 [-10.9; -2.8]* | TrashCan -4.2 [-8.8; +2.4] | yeni sahne -12.0 [-16.7; -8.0]*
+
+KARAR (EK 21): (1) doğrulama + yeni sahne ortalama yakalaması 41.4 -> 55.0, en az +1 puan: sağlandı | (2) TrashCan canlı→atık 9.3 -> 10.9, en çok +1 puan: SAĞLANMADI | (3) hız 33 FPS, en az 25: sağlandı
+  Büyük model demoda KULLANILMAZ. Rapordaki son sistem ve ana tablolar değişmez (EK 10).

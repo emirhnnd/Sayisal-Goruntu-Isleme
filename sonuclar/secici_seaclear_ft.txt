@@ -1,0 +1,17 @@
+SEÇİCİ ONARIM | veri: seaclear_ft | güven ≥ 0.50 | net fayda = doğru atık − 2 × (canlı + robot atık sanma)
+Doğrulama (1096 görüntü): ortalama t dağılımı  %10 0.383 | medyan 0.494 | %90 0.577
+Doğrulamada τ taraması (onarılan oran -> net fayda):  0%:521  5%:524  10%:520  15%:514  20%:518  25%:514  30%:511  35%:504  40%:503  45%:493  50%:497  55%:498  60%:496  65%:507  70%:512  75%:519  80%:520  85%:526  90%:533  95%:532  100%:534
+SEÇİLEN τ = 1.010  (doğrulamada; testte değiştirilmedi)
+
+Test: ortalama t  %10 0.369 | medyan 0.494 | %90 0.600
+
+--- Test | güven ≥ 0.50 | 1838 görüntü, 17 grup | seçici onarım görüntülerin %100.0'ine uygulandı
+Koşul                   Yakalama   Canlı  Kesinlik  Net fayda
+Ham                        41.7%    1.1%     80.6%       1022
+GW+CLAHE                   40.4%    0.9%     76.6%       1005
+Fiziksel (hep)             40.8%    0.7%     78.3%       1030
+Seçici (τ=1.010)           40.8%    0.7%     78.3%       1030
+Fark, 95 % bootstrap aralığı (yakalama / canlı / kesinlik yüzde puan; net fayda adet):
+  Seçici − Ham       yakal. [-5.8, +3.4]   canlı [-1.9, +0.6]   kesin. [-6.3, +2.8]   net [-138.0, +159.0] 
+  Seçici − Fiziksel  yakal. [+0.0, +0.0]   canlı [+0.0, +0.0]   kesin. [+0.0, +0.0]   net [+0.0, +0.0] 
+  (* = aralık 0'ı içermiyor, fark anlamlı)

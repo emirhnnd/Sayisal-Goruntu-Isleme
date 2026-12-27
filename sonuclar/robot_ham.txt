@@ -1,0 +1,17 @@
+Model: runs/detect/ham_baseline/weights/best.pt | veri: trashcan_yolo/test | 1021 görüntü | IoU ≥ 0,5
+
+Güven eşiği 0.25
+  Atık yakalama                   40.6 %
+  Yanlış toplama (canlı/bitki)     8.2 %
+  Atık kesinliği                  60.1 %
+  Gerçek atık / canlı-bitki kutusu  874 / 550
+  Robot parçası atık sanıldı        17
+  Hiçbir nesneye denk gelmeyen atık alarmı  174 (0.17 / görüntü)
+
+Güven eşiği 0.50
+  Atık yakalama                   30.2 %
+  Yanlış toplama (canlı/bitki)     5.1 %
+  Atık kesinliği                  73.5 %
+  Gerçek atık / canlı-bitki kutusu  874 / 550
+  Robot parçası atık sanıldı        1
+  Hiçbir nesneye denk gelmeyen atık alarmı  66 (0.06 / görüntü)

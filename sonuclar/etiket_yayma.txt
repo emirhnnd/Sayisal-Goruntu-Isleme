@@ -1,0 +1,11 @@
+YAYMA SINAMASI (taşınan kutu ile insan etiketi, Marsilya eğitim videoları)
+    5 kare sonra: n= 57  IoU medyan 0.93  IoU>=0,5: %100
+   10 kare sonra: n= 47  IoU medyan 0.89  IoU>=0,5: %100
+   20 kare sonra: n= 35  IoU medyan 0.86  IoU>=0,5: %97
+   30 kare sonra: n= 30  IoU medyan 0.85  IoU>=0,5: %97
+   50 kare sonra: n= 21  IoU medyan 0.81  IoU>=0,5: %95
+   75 kare sonra: n= 15  IoU medyan 0.81  IoU>=0,5: %93
+  100 kare sonra: n= 11  IoU medyan 0.77  IoU>=0,5: %91
+  150 kare sonra: n=  6  IoU medyan 0.77  IoU>=0,5: %100
+  -> en fazla uzatma: 150 kare
+Uzatma önerisi: 16 soru, 334 kutu (en uzunları: [120, 37, 32, 25, 23, 21, 18, 13])

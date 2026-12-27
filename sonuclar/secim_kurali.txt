@@ -1,0 +1,321 @@
+SON MODEL SEÇİM KURALI
+Sabitlenme: 18.12.2026, saat 22:30 civarı. 960 piksel ve YOLO26m modellerinin hiçbir sonucu görülmeden önce.
+
+Adaylar (hafiflik sırasıyla): YOLO26s 640, YOLO26s 960, YOLO26m 640 (üçü de 3 sınıf, fiziksel artırmalı, aynı veri)
+
+1) Eşik: her model için DOĞRULAMA kümesinde, canlıyı atık sanma <= %2 koşulunu sağlayan güven eşikleri
+   arasından atık yakalaması en yüksek olan seçilir (ızgara 0,05-0,90, adım 0,05; merkez ölçütü).
+2) Hız: yalnız tespit >= 25 FPS (RTX 4070 dizüstü, batch 1, modelin kendi giriş boyutunda).
+3) Seçim: iki koşulu sağlayanlar arasında doğrulamada atık yakalaması en yüksek olan.
+   En iyiyle farkı 1 puandan az olan daha hafif bir model varsa o seçilir.
+4) Hiçbir model koşulları sağlamazsa bu raporlanır. %2 ve 25 FPS sınırları sonradan değiştirilmez.
+
+Test kümesi (SeaClear test, 1.838 görüntü) yalnızca seçilen model için, doğrulamada sabitlenen eşikle bir kez kullanılır.
+Not: 640 modelinin test mAP'i (0,667 / 0,470) bu kural yazılmadan önce ölçüldü ve 2. ara raporda yer aldı.
+
+Ablasyon (fiziksel artırmanın katkısı) ayrı bir deneydir, seçim için kullanılmaz:
+YOLO26s 640 artırmalı ile YOLO26s 640 artırmasız; aynı görüntü kimlikleri, aynı bölünme, aynı örnek sayısı,
+aynı YOLO artırmaları ve hiperparametreler (seed 0, 60 epoch, patience 20, batch 16). Tek fark çevrimdışı (statik)
+%50 fiziksel bozulma artırması (eğitim görüntülerinin yarısı bir kez bozulup özgünlerinin yerine konur; her epoch
+yeniden uygulanan çevrimiçi artırma değildir).
+Birincil karşılaştırma doğrulama kümesinde; test kümesindeki karşılaştırma önceden bildirilmiş ikincil sonuçtur.
+Ablasyonun sonucu seçilecek modeli değiştirmez (son model ailesi fiziksel artırmalıdır). Tek tohum: sonuç keşifseldir.
+
+Ek (18.12.2026, 22:30 civarı, hiçbir yeni sonuç görülmeden): ablasyonun birincil kümesi doğrulama olarak belirlendi;
+doğrulamada canlı oranı hesaplanamayan, hiç tahmin üretmeyen ya da sıfır atık yakalayan modeller koşulu
+sağlamamış sayılır; FPS ölçümü GPU'da başka bir işlem (eğitim) varken yapılmaz.
+
+EK 2 (19.12.2026, sonuçlar görülmeden): ONARIM DENEYİ
+Soru: Tüm görüntüler (eğitim, doğrulama, test) fiziksel ağla onarılıp model onarılmış görüntülerle eğitilir ve
+test edilirse tespit ham görüntülere göre iyileşir mi?
+Kurulum: YOLO26s, 640, uc_son verisi (artırmasız), veri/uc_son_fiziksel (onarim_uygula.py, ağırlık
+karisik_en_iyi.pt, en_genis 1280); etiketler, bölünme ve eğitim ayarları uc_son_ham ile aynı (epochs 60,
+patience 20, batch 16, seed 0). Model eşiğini kendi onarılmış doğrulama kümesinde aynı kuralla seçer
+(canlı→atık <= %2 iken en yüksek yakalama).
+Birincil sonuç: doğrulama kümesinde atık yakalama farkı (onarılmış − ham), grup düzeyinde eşleştirilmiş bootstrap.
+İkincil (önceden bildirilmiş): aynı karşılaştırma test kümesinde; ek olarak onarılmış − artırmalı (YOLO26s 640).
+Bu deney seçilmiş son modeli (YOLO26m) değiştirmez. Tek tohum; sonuç keşifseldir.
+Komut: python src/son_model_degerlendir.py onarim  -> sonuclar/son_model_onarim.txt
+
+EK 3 (22.12.2026, aday listesi, cevaplar ve sonuçlar görülmeden): ETİKET DENEYİ
+Soru: Yalnızca EĞİTİM etiketlerindeki eksik atıklar tamamlanır ve çöp kutular silinirse atık yakalama artar mı?
+Etiketler: src/etiket_tamamla.py. Aday = YOLO26m (uc_son_art_m), güven >= 0,20, hiçbir etiketle örtüşmeyen atık tahmini
+(SeaClear eğitim kareleri). İnsan onayı "1 atık" olanlar eklenir. 640 ölçeğinde kısa kenarı < 2 px kutular silinir
+(eğitimde 152 kutu). Doğrulama ve test etiketleri DEĞİŞTİRİLMEZ. TrashCan etiketleri tamamlanmaz.
+Eğitim: YOLO26m, veri/uc_son_art_temiz; görüntüler ve bütün ayarlar uc_son_art_m ile aynı (640, epochs 60,
+patience 20, batch 8, seed 0). Tek fark eğitim etiketleridir.
+Birincil sonuç: doğrulamada atık yakalama farkı (temiz − mevcut), grup düzeyinde eşleştirilmiş bootstrap; her model
+eşiğini doğrulamada aynı kuralla seçer (canlı→atık <= %2 iken en yüksek yakalama).
+İkincil (önceden bildirilmiş): aynı karşılaştırma test kümesinde.
+Karar: temiz etiketli model %2 ve 25 FPS koşullarını sağlar ve doğrulamada yakalamayı en az 1 puan artırırsa son model
+olur; yoksa uc_son_art_m kalır. Test sonucu bu kararı değiştirmez.
+Beklenen yan etki: doğrulama ve testte de etiketlenmemiş atık var; daha çok atık bulan modelin ölçülen kesinliği
+bu yüzden düşebilir. Tek tohum; sonuç keşifseldir.
+
+EK 3'e ek (22.12.2026, aday listesi görüldükten sonra, hiçbir eğitim sonucu yokken): etiketlere bakınca Marsilya
+eğitim videolarında bazı atık etiketlerinin nesne hâlâ kadraj ortasındayken bittiği görüldü (ör. Cam1_16_23_22,
+850. kareden sonra iki nesne). Bu yüzden "yay" adımı eklendi: mevcut etiketler ve onaylanan video nesneleri optik
+akışla komşu karelere uzatılır. En fazla uzatma mesafesi, etiketli eğitim bölümlerindeki sınamayla otomatik
+belirlenir (IoU >= 0,5 oranı en az %90). Her uzatma insan onayından geçer. EK 3'ün geri kalanı aynen geçerlidir.
+
+EK 4 (22.12.2026, sonuçlar görülmeden): GÜÇLENDİRİLMİŞ EĞİTİM
+Gerekçe: YOLO26m'in DOĞRULAMA hataları incelendi (test kümesine bakılmadı). Ayrıntı ve kurallar src/guclu_veri.py başında.
+Kurulum: düzeltilmiş etiketler (EK 3) + Marsilya videolarından her 3 kareden 1'i + canlı içeren TrashCan görüntülerine 1,
+deniz kabuğu içerenlere 2, zayıf atık türlerini içerenlere 1 kopya (kopyalar farklı su bozulmasıyla). YOLO26m, 640,
+epochs 60, patience 20, batch 8, seed 0; doğrulama ve test aynen.
+Birincil: doğrulamada atık yakalama farkı (m_guclu − m), aynı eşik kuralı. İkincil: test kümesi.
+Karar: EK 3 ile aynı (canlı→atık <= %2, >= 25 FPS, doğrulamada yakalama en az +1 puan). Hem m_temiz hem m_guclu
+koşulu sağlarsa doğrulamada yakalaması yüksek olan son model olur. Test sonucu kararı değiştirmez.
+Sınırlar: birden çok değişiklik birlikte yapıldığı için fark tek nedene bağlanamaz. Tasarım doğrulama hatalarına
+bakılarak yapıldığından doğrulama sonucu iyimser olabilir; bu yüzden test sonucu da raporlanır. Tek tohum.
+Ayrıca doğrulamada 6 model birleştirme seçeneği denendi (en iyisi m + 640 + 640_ham: yakalama %51,6, m: %46,0); altı
+seçenekten en iyisi olduğu için iyimserdir, yalnızca keşifsel bilgi olarak yazılacaktır.
+
+EK 5 (22.12.2026, m_guclu sonucu görülmeden): SeaClear2.0 EKLEME
+SeaClear2.0 örneği (500 kamera karesi, Marsilya, CC BY 4.0) eğitime eklenir; seçim kuralları src/seaclear2_ekle.py başında
+(173 çakışma şüpheli kare ve 30'dan fazla canlı kutulu kareler alınmaz). Taban: m_guclu doğrulamada m'den yüksek yakalama
+verirse uc_son_guclu, vermezse uc_son_art_temiz. Eğitim ayarları aynı. Birincil: doğrulamada m_guclu2 − m; ikincil: test.
+Karar: EK 4 ile aynı koşullar; koşulu sağlayan modeller arasında doğrulamada yakalaması en yüksek olan son model olur.
+Sınır: test kümesinde de Marsilya var; aynı yerin farklı zamanda çekilmiş görüntüleri eğitime girdiği için test sonucu
+yer bazında (Marsilya / Hırvatistan) ayrıca raporlanır.
+
+SONUÇ (23.12.2026): SON MODEL = m_guclu (runs/detect/uc_son_m_guclu/weights/best.pt, eşik 0,45)
+Doğrulamada yakalama: m %46,0 | m_guclu %48,2 | m_guclu2 (SeaClear2.0 eklenmiş) %44,3. Koşulu (canlı→atık <= %2, >= 25 FPS,
+en az +1 puan) yalnızca m_guclu sağladı. m_guclu2 karar satırındaki "uc_son_art_m kalır" ifadesi yalnız m ile ikili
+karşılaştırmanın metnidir; EK 4 ve EK 5 gereği koşulu sağlayan m_guclu son modeldir. m_temiz (EK 3) eğitilmedi.
+Test (seçimde kullanılmadı): m_guclu yakalama %53,1, kesinlik %77,6, canlı→atık %1,1.
+
+EK 6 (23.12.2026, eğitim başlamadan): YENİ SAHNEYE GENELLEME
+Gerekçe: m_guclu, eğitiminde olmayan SeaClear2.0 karelerinde atığın yalnız %6,4'ünü buldu (sonuclar/seaclear2_test.txt).
+Kurulum: SeaClear2.0 kaydı zamana göre bölünür. Eğitim: kare no <= 4469; 4470-4999 hiç kullanılmaz; sınav: kare no >= 5000.
+Doğrulama/test ile çakışma şüpheli kareler ve 60'tan fazla canlı kutulu kareler eğitime alınmaz. Taban uc_son_guclu; eğitim
+ayarları m_guclu ile aynı; tek fark eklenen karelerdir. Model: m_guclu3. Eşik doğrulamada aynı kuralla (canlı→atık <= %2).
+Birincil: sınav bölümünde atık yakalama farkı (m_guclu3 − m_guclu), 10'ar karelik bloklarla eşleştirilmiş bootstrap.
+İkincil: doğrulama ve test kümelerinde fark (bildik sahnelerde kayıp var mı).
+Karar: m_guclu3 şu dört koşulu birden sağlarsa son model olur, yoksa m_guclu kalır: (1) doğrulama ile sınavın eşit ağırlıklı
+ortalama yakalaması en az 1 puan yüksek, (2) sınavdaki farkın %95 aralığı sıfırın üstünde, (3) sınavda canlı→atık <= %2,
+(4) >= 25 FPS. Eşit ağırlığın nedeni: otonom kullanımda hem bildik hem yeni sahnede çalışmak gerekir.
+Bilinenler (dürüstlük için): bu kural yazılırken m_guclu'nun 500 karelik sonucu ve m_guclu2'nin doğrulamada 3,9 puan düştüğü
+biliniyordu; m_guclu3'ün hiçbir sonucu yoktu. m_guclu2 sınavda karşılaştırılmaz: son bölümden kareler onun eğitimindeydi.
+Sınırlar: sınav aynı kaydın devamıdır (aynı kamera, aynı gün, farklı yer); başka denize genelleme göstermez. Sınav bölümü son
+model kararında kullanıldığı için sonucu bir miktar iyimser olabilir. Tek tohum.
+
+EK 7 (23.12.2026, m_guclu3 ve m_atik eğitilmeden): ATIK AĞIRLIKLI EĞİTİM
+Gerekçe: bugüne kadarki dengeleme canlıyı da çoğaltıyordu; canlı→atık hatası testte %1,1 (sınır %2), yani pay var.
+Kurulum: src/atik_veri.py (taban uc_son_guclu3; canlı etiketi silinmez, yalnız kopya sayıları değişir). Eğitim ayarları aynı.
+Karşılaştırma ve koşullar EK 6 ile aynı (m_atik − m_guclu, aynı sınav bölümü). Koşulları hem m_guclu3 hem m_atik sağlarsa
+doğrulama ile sınavın ortalama yakalaması yüksek olan son model olur; hiçbiri sağlamazsa m_guclu kalır.
+Test kümesi kararı değiştirmez. İki aday aynı sınavla seçildiği için seçilenin sınav sonucu biraz iyimserdir.
+
+DÜZELTME (23.12.2026, m_guclu3 ve m_atik sonucu yokken): ENİYİLEYİCİ FARKI
+Ultralytics 'optimizer=auto' ayarı, adım sayısı 10.000'i geçince MuSGD (lr 0,01), geçmeyince AdamW (lr 0,001429) seçiyor.
+Bu yüzden uc_son_art_m AdamW ile, m_guclu ve m_guclu2 MuSGD ile eğitilmiştir (results.csv öğrenme hızlarından görüldü).
+EK 4 ve EK 5'teki "eğitim ayarları aynı" ifadesi eniyileyici için doğru değildir: m_guclu − m ve m_guclu2 − m farkına
+veri değişikliği yanında eniyileyici değişikliği de karışmıştır. m_guclu2 − m_guclu bundan etkilenmez. Son model seçimi değişmez.
+EK 6 ve EK 7 eğitimleri m_guclu ile aynı olsun diye açıkça verilir: optimizer=MuSGD lr0=0.01 momentum=0.9 warmup_bias_lr=0.0.
+AdamW ile başlayan ilk m_atik denemesi 1. epoch bitmeden durdurulup baştan başlatılacaktır; sonucu kullanılmaz.
+
+EK 8 (23.12.2026, m_atik eğitimi sürerken; m_atik ve m_guclu3'ün atık yakalama sonucu yokken): İKİ ÇALIŞMA MODU
+Güvenli mod: doğrulamada canlı→atık <= %2 iken en yüksek yakalama. ANA SONUÇ budur; model seçimi (EK 6-7) yalnız buna göre yapılır.
+Hassas mod: doğrulamada canlı→atık <= %3 iken en yüksek yakalama. İkincil sonuçtur, yalnız raporlanır (kullanım: atık haritalama).
+%2 ve %3 bir standart değil, bu projenin tercihidir. %3, m_guclu'nun eşik eğrisi (doğrulama ve test) görüldükten sonra seçildi.
+m_guclu: güvenli eşik 0,45 -> test yakalama %53,1, kesinlik %77,6, canlı→atık %1,1; hassas eşik 0,20 -> %56,9, %66,3, %1,8.
+
+HATA DÜZELTMESİ (23.12.2026): seaclear2_test.py, --video ile çalışınca kutuları kareye çiziyor ve İKİNCİ model çizili kareyi
+görüyordu. Etkilenen sayılar: ilk sınavda m_guclu satırı (%9,4 / kesinlik %75,3) ve 500 karelik ek sınamada m satırı.
+İlk çalışan modelin sayıları (sınavda m_atik %34,3; ek sınamada m_guclu %6,4) etkilenmedi. Çizimsiz karede m_guclu sınavda
+%11,7 yakalama, %95,8 kesinlik verir. Kod düzeltildi, iki sınama yeniden çalıştırılacak; geçerli olan düzeltilmiş sonuçtur.
+
+SONUÇ (23.12.2026, düzeltilmiş sınav): SON MODEL = m_atik (eşik 0,45). m_guclu3 sonucu gelince EK 7'ye göre yeniden bakılacak.
+Sınav (182 kare, 776 atık): yakalama m_atik %34,3, m_guclu %11,9, fark +22,4 [14,6; 30,8]; kesinlik %90,8 ve %96,8.
+Doğrulama yakalama %40,5 ve %48,2 (fark -7,7 [-17,4; +0,9]); iki kümenin ortalaması %37,4 ve %30,0. Hız 52 FPS.
+Test: yakalama %53,3 ve %53,1; kesinlik %72,8 ve %77,6; canlı→atık %1,8 ve %1,1. Bedel: eski sahnelerde kesinlik kaybı.
+m_guclu3'ün son model olması için EK 6 koşullarını sağlaması ve ortalama yakalamasının %37,4'ü geçmesi gerekir.
+Düzeltilmiş 500 karelik ek sınama: m_guclu %6,4, m %3,6 yakalama; fark +2,7 [1,3; 4,5].
+
+EK 9 (23.12.2026, eğitim başlamadan): m_atik2, KAÇAN ATIKLARA YÖNELİK EĞİTİM
+m_guclu3 (EK 6) bu gece eğitilmiyor; kalan süre atık yakalamayı artırmaya ayrıldı. Bu yüzden m_atik'teki artışın yeni
+görüntülerden mi atık ağırlığından mı geldiği ayrılamıyor; raporda sınırlılık olarak yazılacak.
+Kurulum: taban uc_son_atik. (1) TrashCan eğitim karelerinde insan onaylı eksik atık etiketleri eklenir. (2) Çevresinden renk
+farkı 4-13 (Lab) ve boyutu >= 16 px (640) olan atık içeren görüntülere 1 kopya (SeaClear2.0 hepsi; TrashCan ve SeaClear en çok 700'er).
+Eğitim ayarları m_atik ile aynı. Betik: src/etiket_trashcan.py uygula -> veri/uc_son_atik2.
+Karar: EK 6'nın dört koşulu (m_guclu'ya göre) sağlanır ve doğrulama ile sınavın ortalama yakalaması m_atik'inkinden (%37,4)
+en az 1 puan yüksek olursa m_atik2 son model olur; yoksa m_atik kalır. Test kümesi kararı değiştirmez.
+Dürüstlük notu: silik atık fikri m_atik'in SINAV karelerindeki hata analizinden çıktı. Sınav karesi eğitime girmiyor, ama bu
+sınav artık tam kör değildir; m_atik2'nin sınav sonucu iyimser olabilir ve raporda böyle belirtilir.
+
+EK 9 SONUÇ (24.12.2026): m_atik2 son model OLMADI. Ortalama yakalama %37,2 (doğrulama %45,7, sınav %28,6; eşik 0,50); m_atik %37,4.
+Test yakalama %49,5 (m_atik'e göre -3,8 [-6,9; -1,1]), kesinlik %79,5. Silik atık kopyaları zemine karışan atıklarda işe
+yaramadı: çevresinden en az ayrılan dörtte birde yakalama iki modelde de %5. Tek modeller arasında son model m_atik.
+
+EK 10 (24.12.2026): İKİ MODELİ BİRLİKTE KULLANMA (eğitim yok). Betik: src/ikili_model.py.
+Kayıtlı tahminlerle dört seçeneğe bakıldı: atik+atik2 (ort. %37,8), guclu+atik (%41,4), üçü birlikte (%40,9), atik ile atik2'nin
+ağırlık ortalaması (yalnız sınavda bakıldı, %23,6; elendi). En iyisi guclu+atik. Bu seçim doğrulama ve sınav sonuçları GÖRÜLDÜKTEN
+sonra yapıldı, yani keşifseldir ve %41,4 iyimser olabilir. Test kümesi seçimde kullanılmadı ama sonucu da görüldü (%55,3).
+Karar: hız kullanıcının ekran kartında >= 25 FPS ve ortalama m_atik'ten en az 1 puan yüksekse son sistem ikisi birliktedir;
+değilse m_atik tek başına kalır.
+
+SONUÇ (24.12.2026): SON SİSTEM = m_guclu + m_atik birlikte, eşik 0,55 (sonuclar/ikili_model.txt).
+Doğrulama yakalama %49,8 | test yakalama %55,3, kesinlik %73,3, canlı→atık %1,4 | SeaClear2.0 sınavı %33,0, kesinlik %92,8.
+İki kümenin ortalaması %41,4 (m_atik %37,4). Hız 38 FPS (p95 38,5 ms: en yavaş %5 kare 26 FPS'in altına iner).
+Model seçimi burada kapanmıştır; bundan sonra yapılacak deneyler son sistemi değiştirmez, yalnız ek sonuç olarak yazılır.
+
+EK 11 (24.12.2026, eğitim başlamadan): m_atik ÜZERİNE KISA İNCE AYAR (m_ince)
+Yukarıdaki "model seçimi kapandı" notu öğrencinin isteğiyle bir deney için yeniden açılmıştır; bu son denemedir.
+Kurulum: başlangıç ağırlığı m_atik (best.pt); veri uc_son_guclu3 (m_atik'te çıkarılan canlı ve TrashCan kopyaları geri gelir,
+SeaClear2.0'ın baş bölümü kalır; sınav kareleri yok). 15 tur, MuSGD, lr0 0,001 (önceki eğitimlerin onda biri), lrf 0,1, ısınma 1 tur,
+mozaik son 5 turda kapalı. Amaç: yeni sahnedeki kazancı tutarken m_atik'in bildik sahnelerdeki kaybını azaltmak.
+Karar: m_ince tek başına ya da m_guclu + m_ince birlikte (hız >= 25 FPS), doğrulama ile sınavın ortalama yakalamasında mevcut
+sistemi (%41,4) en az 1 puan geçerse ortalaması yüksek olan son sistem olur; geçmezse m_guclu + m_atik kalır.
+Sınırlar: m_ince diğerlerinden uzun eğitilmiş olur (37 + 15 tur), fark yalnız veriye bağlanamaz. Aynı doğrulama ve sınav
+kümeleri defalarca kullanıldı; küçük bir kazanç rastlantı olabilir.
+
+EK 11 SONUÇ (24.12.2026): son sistem DEĞİŞMEDİ (m_guclu + m_atik). İnce ayar 15 turun 10.'sunda elle durduruldu; en iyi tur 2
+(mAP50-95 0,407; başlangıç 0,418). m_ince tek başına ortalama %38,4 (test yakalama %53,8, kesinlik %69,2);
+m_guclu + m_ince %41,4 (test %55,5, kesinlik %71,6, sınav %31,7). Gereken %42,4 idi. sonuclar/ikili_model_ince.txt
+COU veri seti (doi:10.13020/1vwe-2707, CC BY-SA 4.0) incelendi, kullanılmadı: nesneler elle yerleştirilmiş, çeşidi az, hedef ortamdan farklı.
+Model seçimi kesin olarak kapanmıştır.
+
+EK 12 (24.12.2026, eğitim başlamadan): ONARIM AĞINA GERÇEK GÖRÜNTÜYLE İNCE AYAR (tespit modelleriyle ilgisi yoktur)
+Gerekçe: sentetikle eğitilen onarım ağı UIEB'de ham görüntüden kötü (15,79 ve 17,40 dB) ve SeaClear'da zemini kızartıyor. UIEB
+ince ayarı öneri formunda (H3) planlanmıştı. Betik: src/onarim_ince.py. Başlangıç karisik_en_iyi.pt; UIEB + sentetik karışık, 40 tur,
+AdamW 1e-4; bölünme tohum 0 ile 90 test / 80 doğrulama / kalanı eğitim, teste çok benzeyen görüntüler çıkarılır.
+Karar: UIEB doğrulama PSNR'si en az 0,5 dB artarsa sualtı onarım panelinde yeni ağ (karisik_uieb.pt) kullanılır; yoksa eski ağ kalır.
+Test 90 çiftte bir kez ölçülür ve kararı değiştirmez. Atık tespiti ham karede çalıştığı için atık sonuçları ve son sistem değişmez;
+sis bölümünde karisik_en_iyi.pt kalır. Sınırlar: 890 çiftin eski ağla sonucu bu kuraldan önce görülmüştü; UIEB referansları gerçek
+temiz sahne değil, seçilmiş iyileştirme çıktılarıdır; tek tohum.
+
+DÜZELTME (24.12.2026): SEACLEAR BÖLÜNMESİNDE KOMŞU KARE SIZINTISI
+SeaClear'ın numaralı kareleri 100'lük bloklarla gruplanmıştı (seaclear_bol.py). Blok sınırındaki kareler ardışık video kareleridir;
+Bistrina ve Lokrum'da eğitim ve test blokları iç içedir. 1.838 test görüntüsünün 858'i numaralıdır; 372'si bir eğitim karesine 30 kare
+ya da daha yakındır. Önceki "bölünme çekim düzeyinde, sızıntı yok" ifadesi bu kareler için YANLIŞTIR. Etkisi (son sistem, aynı eşik):
+tümü yakalama %55,3, kesinlik %73,3; 30 kareden uzak olanlar %50,3 ve %67,8; yalnız ayrı kayıtlar %49,3 ve %56,9. Raporda ikisi de yazılır.
+Marsilya videoları, _Front kayıtları, TrashCan (video düzeyi), görülmemiş yer testi ve SeaClear2.0 sınavı bu sorundan etkilenmez.
+
+EK 13 (24.12.2026, TrashCan test tahminleri alınmadan): TEMİZ TEST. Betik: src/temiz_test.py
+Son sistem ve üç tek model, sabit eşikleriyle TrashCan test kümesinde (1.021 görüntü, 38 video) bir kez ölçülür. Bu küme 3 sınıflı
+modellerin eğitiminde, doğrulamasında ve seçiminde kullanılmadı; 16 sınıflı ilk deneylerde kullanılmıştı. Sonuç ne çıkarsa çıksın
+raporlanır; model, eşik ve son sistem değişmez. Beklenti (doğrulamadaki TrashCan bölümünden): yakalama yaklaşık %52, canlı→atık %3
+civarı, yani %2 sınırı TrashCan'de aşılabilir; sınır, birleşik doğrulama kümesinde sağlanmıştı.
+
+EK 12 SONUÇ (24.12.2026): sualtı onarım panelinde yeni ağ (karisik_uieb.pt) kullanılır. En iyi tur 34/40; doğrulama PSNR 16,27 -> 20,04.
+UIEB test (90 çift): ham 17,54 | Gray-World + CLAHE 17,99 | eski ağ 15,60 | yeni ağ 20,98 dB (ham'a göre +3,44 [2,77; 4,06]);
+SSIM 0,769 | 0,823 | 0,724 | 0,850. Ham görüntüden iyi olduğu oran %32 -> %89. SeaClear'da kızarmış piksel %39,1 -> %10,5 (ham %0,0).
+Bedel: sentetik sualtı 23,48 -> 22,27 dB; sentetik sis 28,27 -> 28,38. Önceki tespit deneylerindeki onarım eski ağla yapıldı; yeni ağın
+tespite etkisi ölçülmedi. Bu yüzden "onarım tespiti artırmadı" sonucu yalnız eski ağ için geçerlidir.
+
+EK 13 SONUÇ (24.12.2026): TrashCan test (1.021 görüntü, 38 video, 874 atık, 550 canlı), son sistem, eşik 0,55: yakalama %54,2 [39,1; 68,9],
+kesinlik %75,5 [62,9; 87,0], canlı→atık %9,3 [1,6; 19,7]. %2 sınırı bu kümede AŞILDI (beklenti %3 civarıydı). 51 hatanın 34'ü bitki,
+29'u tek videodan (vid_000106); yalnız hayvanlarda 17/483 = %3,5. Sınır, birleşik doğrulama kümesinde sağlanmıştı. Model ve eşik değişmedi.
+
+EK 14 (24.12.2026, doğrulama, SeaClear test ve TrashCan sonuçları görülmeden): YENİ ONARIM AĞI VE ÇİFT BAKIŞ. Betik: src/onarim_tespit.py
+Çıkış noktası (yeni sahnede GÖRÜLDÜ, keşifsel; 640'a yumuşak küçültülmüş kare, eşik 0,55; yakalama / kesinlik): ham %37,2 / %90,0; yeni ağla
+onarılmış %31,3 / %94,6; ham + onarılmış %40,3 / %90,5; ham + aynalanmış ham (kontrol) %43,6 / %86,7. Resmî sonuç (%33,0 / %92,8) tam boy
+kareyi modelin kendi küçültmesiyle verir; fark yalnız küçültme yöntemindendir.
+Ölçüm: ham, onarılmış, ham + onarılmış ve kontrol dört kümede; eşik her düzen için doğrulamada aynı kuralla (canlı→atık <= %2) seçilir.
+Karar: ham + onarılmış, doğrulama ile yeni sahnenin ortalama yakalamasında ham'ı en az 1 puan geçerse raporda "çift bakış" adlı isteğe bağlı
+mod olarak yazılır; geçmezse olumsuz sonuç olarak yazılır. Kontrol aynı ya da daha iyi sonuç verirse kazanç onarıma bağlanmaz.
+Son sistem (m_guclu + m_atik, eşik 0,55) her durumda aynı kalır. Çift bakış kare başına tespit süresini yaklaşık ikiye katlar.
+
+EK 14 SONUÇ (24.12.2026): ham + onarılmış KOŞULU SAĞLAMADI. Kuralla seçilen eşikte doğrulama ve yeni sahnenin ortalama yakalaması %43,7, ham %43,6
+(gereken +1). Yalnız onarılmış girdi sabit eşikte dört kümenin üçünde yakalamayı anlamlı düşürdü. Yeni ağ da tespiti artırmıyor.
+KONTROL olarak konan ham + ayna daha iyi çıktı (eşik 0,60): doğrulama %54,2, SeaClear test %56,3, TrashCan %56,9, yeni sahne %41,8 (ham, eşik 0,55:
+%49,9, %55,3, %54,1, %37,2). Kazanç onarımdan değil, iki kez bakmaktan geliyor.
+EK MODLAR (sonuç görüldükten sonra tanımlandı, keşifsel; son sistem değişmez): güvenli = ham + ayna, eşik 0,60 (canlı→atık <= %2);
+hassas = ham + ayna, eşik 0,25 (EK 8'deki <= %3 kuralı): doğrulama %66,0 / %66,1, SeaClear test %62,0 / %54,2, TrashCan %68,3 / %61,8 (canlı→atık %15,8),
+yeni sahne %53,5 / %76,0. Büyük giriş boyutu (960, 1280) yeni sahnede denendi: aynı kesinlikte belirgin kazanç yok.
+
+EK 14 TAMAMLAMA (24.12.2026, ölçümden sonra yazıldı): aynalı mod hızı (tek ölçüm) yalnız tespit 21,8; onarımla N=1/5/10: 17,1 / 20,0 / 20,8 FPS; 25 FPS
+karşılanmadı. Boru videosunda hassas mod yakalamayı artırmadı (%70,1), kesinliği %58,4'ten %50,3'e indirdi. Giriş boyutu, yeni sahne, kesinlik >= %85:
+640 %42,3; 960 %38,9; 1280 %30,5. 960 pikselle eğitilen YOLO26s doğrulamada %43,7 (640: %44,8). Son sistem değişmedi; yeni deney açılmayacak.
+
+EK 15 (24.12.2026, sonuç görülmeden): PARÇALI TESPİT (SAHI) DENEMESİ, keşifsel. Yeni sahne, 182 kare, aynı iki model, eğitim yok.
+Kare 1280 piksele küçültülür, 2x2 örtüşen parçaya (704x416) bölünür; parçaların tahminleri ve tam karenin 640'lık tahmini son sistemin
+birleştirmesiyle (IoU >= 0,5, en güvenlisi kalır) birleştirilir. Karşılaştırma: kesinlik >= %85 ve >= %80 iken en yüksek yakalama; ayrıca 32 pikselden küçük
+atıklar. Son sistem sonuca göre DEĞİŞMEZ; sonuç rapora olumlu ya da olumsuz yazılır.
+EK 15 SONUÇ: OLUMSUZ. Kesinlik >= %85 / >= %80 iken en yüksek yakalama: 640 piksel %42,3 / %47,9; 640 + parçalar %22,9 / %30,3. SAHI'nin kendi örtüşme
+ölçütüyle (IOS >= 0,5; sonuçtan sonra eklendi) %39,0 / %43,6. Eşik 0,55'te IOS ile %53,1 / %74,5: hassas aynalı modla (%53,5 / %76,0) aynı düzeyde, işlem
+yükü daha fazla. 32 pikselden küçük atıklarda kesinlik >= %85 iken %29,8 -> %4,3 (IoU birleştirmesi). Son sistem değişmedi.
+
+EK 16 (24.12.2026, etiketleme ve eğitimden önce): EKSİK ETİKET DÜZELTME. Betik: src/boru_deney.py
+Çıkış noktası (test videosuna bakılırken GÖRÜLDÜ): Cam1_16_28_15'te alttaki ikinci boru ve beyaz parça bulunmuyor. Aynı nesneler eğitim videosu
+Cam1_16_26_03'te de yüzlerce karede var ama etiketsiz; model onları zemin diye öğrenmiş olabilir.
+Yapılan: yalnız bu EĞİTİM videosunda iki nesne elle etiketlenir (12 karede bir onay, arası doğrusal). Doğrulama ve test etiketleri DEĞİŞMEZ.
+m_duzelt = m_guclu + aynı setin düzeltilmiş hâliyle 10 tur (lr 0,001; son tur kullanılır). Sistem: m_duzelt + m_atik, eşik doğrulamada aynı kural (<= %2).
+Karar: doğrulama ile yeni sahnenin ortalama yakalaması en fazla 1 puan düşer VE TrashCan'de canlı→atık en fazla 1 puan artarsa demoda "etiketi
+düzeltilmiş sürüm" olarak kullanılabilir. Rapordaki son sistem ve tablolar m_guclu + m_atik ile kalır; bu deney ayrı yazılır.
+Sınır: alttaki boru eğitim ve test videosunda AYNI nesnedir; testte bulunması genelleme kanıtı sayılmaz. Tek tohum, keşifsel.
+EK 16'ya ek (24.12.2026, etiketleme sırasında, eğitimden önce): aynı eğitim videosunda iki nesne daha eklendi: borunun sağındaki yarı gömülü lastik (Emirhan
+fark etti) ve üstteki lastiğin etiketi eksik kareleri. Zaten etiketli olan kareler atlanır (IoU >= 0,5). Kuralın geri kalanı aynen geçerlidir.
+EK 16 SONUÇ (24.12.2026): eğitim 2. turdan sonra yarıda kaldı, kaldığı yerden 10 tura tamamlandı. Eşik kuralla 0,50. Yakalama/kesinlik/canlı→atık, şimdiki -> düzeltilmiş:
+doğrulama 49,8/80,4/1,9 -> 48,3/78,5/2,0 | SeaClear 55,3/73,3/1,4 -> 56,9/59,4/1,6 | uzak 50,3/67,8/1,1 -> 52,0/51,6/1,3 | TrashCan 54,2/75,5/9,3 -> 55,7/75,7/10,2 |
+yeni sahne 33,0/92,8/0,1 -> 36,3/91,3/0,2. Karar koşulları sağlandı (41,4 -> 42,3; canlı→atık +0,9): demoda kullanılabilir. Alttaki boru tanısı 0/55 -> 24/55.
+SeaClear'da artan 497 eşleşmeyen kutunun 458'i iki Marsilya test videosunda; bir bölümü etiketsiz gerçek atık görünüyor. Rastgele 30 kutu elle incelenecek.
+EK 16 ELLE İNCELEME (24.12.2026): iki Marsilya videosunda yalnız düzeltilmiş sistemin ürettiği, etiketle eşleşmeyen 492 kutudan rastgele 30'u (tohum 16, sonuclar/yeni_kutular_30.jpg).
+Emirhan'ın cevabı: 24 gerçek atık, 5 atık değil (3, 11, 28, 29, 30), 1 emin değil (7). Kör değil; kutuların çoğu aynı birkaç nesnenin ardışık kareleri. Kesinlik bununla düzeltilmedi.
+Alttaki boru, önceden yazılan 55 kare (130-184): 0 -> 24. Sonuçtan SONRA tanımlanan gevşek ölçütle (kutu alt kenara dayansın, genişliği > 0,3): 0 -> 49.
+Videolar izlendikten sonra (24.12.2026) Emirhan lastikleri doğruladı. İlk cevaplar (24 / 5 / 1) değiştirilmeden bırakıldı; yalnız "emin değil" denenlere yeniden bakıp saymak oranı tek yönlü artırırdı.
+EK 17 (24.12.2026, KEŞİFSEL, yalnız videoda gösterim; son sistem ve tablolar DEĞİŞMEZ): kutunun yanıp sönmesi için histerezis (Canny'deki çift eşik, zaman boyunca).
+Güven >= 0,50 olan tahminler kutuyu başlatır ve doğrular (son 5 karenin 3'ü); doğrulanmış kutu aynı yerde >= 0,25 tahmin sürdükçe gösterilir, tahmin yoksa çizilmez.
+0,25 YOLO'nun varsayılan eşiğidir. Aynı iki test videosuna bakılırken düşünüldü ve kayıtlı tahminlerde denendi (kural önceden yazılmadı); başka eşik/boşluk ayarları da görüldü.
+Kayıtlı tahminlerde: boru videosu yakalama 70,1 -> 70,1, kesinlik 44,2 -> 40,0, alttaki boru (72-184. kareler) 71 -> 107 / 113; lastik videosu 34,8 -> 37,7, 30,8 -> 27,4.
+EK 18 (24.12.2026, etiketlemeden önce): TEST ETİKETİ TAMAMLAMA. Betik: src/test_etiket.py
+İki Marsilya test videosunda veri setinin etiketlemediği atıklar elle etiketlenir. Listede 12 nesne var; hiçbir sistemin bulmadığı nesneler de sorulur.
+Özgün test etiketleri DEĞİŞMEZ; ek kutular sonuclar/test_ek_etiket.json'da ayrı durur. Veri setindeki atık etiketiyle IoU >= 0,5 olan ek kutu atılır.
+Model yeniden eğitilmez, eşikler (0,55 ve 0,50) değişmez. Sonuç hangi yönde çıkarsa çıksın özgün ve tamamlanmış etiketle YAN YANA verilir; ana tablolar özgün etiketle kalır.
+Yalnız iki video tamamlanır; öteki 1.035 test görüntüsünde eksik kalmış olabilir. Boru videosundaki 2 pikselden küçük hatalı kutular da olduğu gibi bırakılır.
+Sınırlar: etiketleyen kişi projenin sahibidir, sistemlerin bu videolardaki çıktısını önceden görmüştür (kör değil). Araç denenirken bütün önerilen kutular
+doğru sayılarak bir ön sonuç görüldü; nesne listesi ve kural bundan sonra değiştirilmedi. Etiketler tek turda verilir, sonuç görüldükten sonra düzeltilmez.
+EK 16 ELLE İNCELEME, DÜZELTME (24.12.2026, EK 18 etiketlemesi sırasında): Emirhan lastik videosunda altta yalnız üst kenarı görünen yuvarlak nesneden emin olmadığını söyledi.
+Bu nesneye ait 5 kutu (14, 20, 22, 23, 25) "atık"tan "emin değil"e alındı: 24 / 5 / 1 -> 19 atık / 5 değil / 6 emin değil. EK 18'de de emin olunmayan nesne eklenmez (x).
+EK 18 ETİKETLEME NOTU (24.12.2026, olc çalıştırılmadan önce): çöp değil / emin değil denen nesneler: tumsek, sag_orta ve vparca (son soruda "emin değilim,
+yakınlaşıyor diye Enter'a bastım" dedi; 28 cevabı geçersiz sayıldı). "parca" sorusunun 3 karesinde yanlışlıkla sağdaki gömülü lastik çizilmişti; o 3 kare yeniden sorulur.
+Bu çizimler lastiğin 161. karede hâlâ göründüğünü gösterdiği için "gomulu" aralığı 152'den 163'e uzatıldı (bir soru eklendi).
+EK 18 SONUÇ (24.12.2026): 674 kareye 1.295 kutu eklendi; eklenmeyenler tumsek, sag_orta, vparca. "gomulu" 163. karede "görünmüyor" dendiği için 152'de bitti. Yakalama/kesinlik:
+SeaClear tümü özgün -> tamamlanmış: şimdiki 55,3/73,3 -> 44,1/86,7 | düzeltilmiş 56,9/59,4 -> 52,5/81,4. Fark (düzeltilmiş - şimdiki), tamamlanmış: +8,5 [+1,0; +12,1] / -5,3 [-12,1; +1,3].
+Ekranda gösterilen (3/5), tamamlanmış: boru videosu şimdiki 50,8/96,6, düzeltilmiş 68,3/98,4, + histerezis 75,0/97,7 | lastik 20,4/98,1, 30,3/74,9, 37,3/75,9.
+Rapora ayrı bölüm (4.12) olarak yazıldı; son sistem ve ana tablolar değişmedi.
+EK 19 (24.12.2026, eğitimden önce): TOHUM TEKRARI. Betik: src/tekrar_deney.py
+Neden: EK 16 ve EK 18'deki kazanç tek eğitime dayanıyor. Aynı ince ayar (m_guclu üzerine 10 tur, aynı etiket ve ayarlar) tohum 1, 2, 3 ve 4 ile yeniden yapılır.
+Her modelin eşiği doğrulamada aynı kuralla (<= %2) seçilir; son tur ağırlığı kullanılır. Bakılacak ana sayı: SeaClear testinde tamamlanmış etiketle yakalama ve kesinlik farkı.
+Hiçbir tekrar seçilmez ya da atılmaz; 5 eğitimin hepsi, ortalaması ve en düşük / en yüksek değeri yazılır. Sonuç kötü çıkarsa da yazılır.
+Demo ve rapordaki "düzeltilmiş" sürüm ilk eğitim (tohum 0) olarak kalır; son sistem ve ana tablolar değişmez.
+Sınır: yalnız ince ayarın tohumu değişir, üzerine eğitilen m_guclu ve m_atik aynıdır. Tohum 0'ın eğitimi 2. turdan sonra yarıda kalıp sürdürülmüştü.
+EK 19 SONUÇ (25.12.2026): 4 eğitim bitti, 5 eğitimin hepsi rapora yazıldı (Bölüm 4.13, Tablo 14; ham çıktı sonuclar/tekrar_deney.txt). Eşikler: 0,50 0,60 0,60 0,45 0,55.
+Son sisteme göre yakalama farkı, ortalama [en düşük; en yüksek], kaçında artış: SeaClear tamamlanmış +6,8 [+4,0; +10,5] 5/5 | demo videosu +18,6 [+15,0; +23,5] 5/5 |
+yeni sahne +1,4 [-0,6; +4,0] 3/5 | TrashCan 0,0 [-1,6; +2,3] 2/5 | doğrulama -3,7 [-5,4; -1,5] 0/5. Kesinlik, SeaClear tamamlanmış: -3,6 [-6,9; -1,7].
+EK 16'nın iki koşulunu yalnız tohum 0 sağladı (tohum 1, 2, 4: ortalama yakalama 1 puandan çok düştü; tohum 3: TrashCan canlı→atık +1,2). İlk eğitimdeki yeni sahne artışı kalıcı değil.
+Rapor özetinde düzeltilmiş sürüm için ilk eğitimin %52,5'i yerine 5 eğitimin ortalaması (%50,9) kullanıldı. Demo ilk eğitimle kalır.
+
+EK 20 (25.12.2026, sonuç görülmeden): SİSLE EĞİTİLMİŞ YOLO. Soru: fiziksel modelle üretilen sisli eğitim verisi, gerçek siste araç ve insan
+tespitini artırıyor mu? Veri: COCO train2017'nin yalnız açık lisanslı (CC BY, CC BY-SA, telifsiz, ABD kamu malı) ve içinde taşıt olan fotoğrafları.
+Sis: I = J t + B (1 - t), t = exp(-3 z / görüş uzaklığı), görüş 25-200 m (log-düzgün); uzaklık z, Depth Anything V2 Small'dan. Her fotoğraf için 2 sisli kopya.
+Modeller: YOLO26m'den ince ayar, AdamW 1e-4, 640 piksel, tohum 0. "sisli": temiz + sisli, 10 dönem. "temiz" (kontrol): yalnız temiz, 30 dönem (aynı adım sayısı).
+Son ağırlık kullanılır, dönem seçilmez, ikinci bir ayar denenmez. Test: RTTS, 4.322 gerçek sisli fotoğraf, mAP50 (Tablo 4 ile aynı ölçüm, sis_yolo_test.py).
+KARAR ÖLÇÜTÜ: "sisle eğitim işe yaradı" ancak sisli - hazır VE sisli - temiz farklarının %95 aralığının alt sınırı da sıfırın üstündeyse yazılır. Sonuç ne olursa olsun raporlanır.
+Sualtı sistemini ve ana tabloları etkilemez.
+Aynı gün, KEŞİFSEL: sisli yol videosunda (Pixabay 86900) far uyarısı (sis_video.py). Kurallar bu videoya bakılarak yazıldı; tek video, genelleme iddiası yok.
+
+EK 21 (25.12.2026, eğitimden önce): BÜYÜK MODEL. Soru: aynı işi daha büyük bir YOLO (YOLO26x), bugüne kadarki en iyi eğitim verisiyle daha iyi yapar mı?
+Veri: uc_son_atik (m_atik'in seti) + EK 16'da onaylanan 486 eksik kutu ve o karelerin 232 su bozulmalı kopyası (src/buyuk_veri.py). Doğrulama ve test etiketleri DEĞİŞMEZ;
+test görüntüleri ve yeni sahnenin sınav bölümü (kare no >= 5000) Colab'a yüklenmez.
+Modeller: (a) m_buyuk = YOLO26x; (b) kontrol m_ayni = YOLO26m, aynı veri. İkisi de COCO ağırlığından, m_atik ile aynı ayarlarla: en çok 60 tur, sabır 20, 640 piksel,
+MuSGD lr 0,01, tohum 0. Tek fark yığın boyutu (8 yerine 16; etkin yığın nbs = 64 aynı). Doğrulamada en iyi tur (best.pt) kullanılır. İkinci bir ayar denenmez.
+Ölçüm (src/buyuk_test.py): model TEK BAŞINA çalışır; eşik doğrulamada aynı kuralla seçilir (canlı→atık <= %2 iken en yüksek yakalama); kümeler EK 19 ile aynıdır.
+KARAR: m_buyuk (1) doğrulama ile yeni sahnenin ortalama yakalamasını son sisteme göre en az 1 puan artırır, (2) TrashCan'de canlı→atık oranını en çok 1 puan artırır ve
+(3) >= 25 FPS çalışırsa demoda "büyük model" olarak kullanılabilir ve öyle raporlanır. Koşullar sağlanmazsa da sonuç yazılır.
+EK 10 gereği rapordaki SON SİSTEM ve ana tablolar m_guclu + m_atik ile kalır; bu deney ayrı bölümdür.
+m_buyuk - m_ayni farkı model boyunun, m_ayni - son sistem farkı verinin ve tek modele geçmenin etkisidir. Kontrol yetişmezse bu ayrım yapılamaz ve öyle yazılır.
+Sınır: tek tohum; doğrulama ve yeni sahne önceki kararlarda da kullanıldı, sonuç biraz iyimser olabilir.
+EK 20 SONUÇ (25.12.2026): ÖLÇÜT SAĞLANMADI. RTTS mAP50: hazır 69,6 | temiz (kontrol) 64,1 | sisli 67,7. Farklar: sisli - hazır -1,9 [-2,7; -1,2];
+sisli - temiz +3,6 [+2,7; +4,4]; temiz - hazır -5,5 [-6,3; -4,6] (sonuclar/sis_yolo_test.txt). Yani yapay sis eklemek, aynı fotoğraflarla sissiz eğitime göre işe yaradı,
+ama 5.277 fotoğrafla ince ayarın kendisi hazır modeli kötüleştirdi ve sis bu kaybı kapatamadı. İkinci bir ayar denenmedi (kural gereği).
+Sisli yol videosu (tek video, keşifsel): aracı 3/5 kuralıyla ilk görme anı hazır 20,02 sn, temiz 20,02 sn, sisli 16,72 sn. Kutular gözle bakıldı, farların üzerinde;
+ancak güven 20. saniyeye kadar yaklaşık 0,2-0,4 arasında dalgalanıyor. Klasik far uyarısı (15,62 sn) hâlâ daha erken.
+EK 21 SONUÇ (26.12.2026): KOŞULLAR SAĞLANMADI, büyük model demoda KULLANILMAZ (sonuclar/buyuk_test.txt). İki eğitim de erken durdurmayla bitti:
+m_buyuk 49 tur (en iyi 29., doğrulama mAP50 0,612), m_ayni 41 tur (en iyi 21., 0,600). (1) doğrulama + yeni sahne ortalama yakalaması 41,4 -> 55,0: sağlandı;
+(2) TrashCan canlı->atık 9,3 -> 10,9 (+1,6): SAĞLANMADI; (3) 33 FPS: sağlandı. Yakalama arttı ama kesinlik her kümede düştü (yeni sahne 92,8 -> 73,3).
+Kuralın sakıncası: canlı sınırı en düşük eşikte bile aşılmadığı için m_buyuk'un eşiği 0,05 seçildi.
+KEŞİFSEL, sonuç görüldükten SONRA (src/buyuk_esit.py): eşikler doğrulamada son sistemle aynı kesinliği (%80,4) verecek biçimde seçilince m_buyuk - son sistem yakalama farkı
+doğrulama -4,3 [-6,5; -1,9], SeaClear tamamlanmış +6,8 [-7,6; +13,7], TrashCan -5,7 [-14,4; +2,4], yeni sahne -1,3 [-6,6; +4,6]. m_ayni'yi de geçmedi (doğrulama -2,0 [-4,8; +0,7]).
+Yani artış düşük eşikten geldi; büyük model aynı kesinlikte daha çok atık bulmadı. İkinci bir ayar denenmedi. Son sistem, düzeltilmiş sürüm ve demo DEĞİŞMEDİ.

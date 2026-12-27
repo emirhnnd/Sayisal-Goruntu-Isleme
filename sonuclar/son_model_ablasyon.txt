@@ -1,0 +1,19 @@
+ABLASYON: çevrimdışı (statik) %50 fiziksel bozulma artırması | YOLO26s 640, aynı veri, aynı bölünme, aynı ayarlar; tek fark artırma
+Her model kendi DOĞRULAMA eşiğiyle | merkez ölçütü | eşleştirilmiş bootstrap, grup düzeyinde, %95 aralık
+Sonuç model seçimini etkilemez. Tek eğitim tohumu: aralıklar eğitim rastgeleliğini kapsamaz, sonuç keşifseldir.
+
+=== BİRİNCİL: doğrulama kümesi ===
+YOLO26s, 640, fiziksel artırma (eşik 0.50): yakalama %44.8 [33.6; 57.0] | kesinlik %84.7 [78.7; 89.5] | canlı→atık %1.8 [0.8; 3.5] | boş/gör 0.08 [0.04; 0.13] | atıksız FP/gör 0.16 [0.08; 0.27]
+YOLO26s, 640, artırmasız (kontrol) (eşik 0.55): yakalama %43.0 [34.0; 53.0] | kesinlik %88.0 [81.2; 92.6] | canlı→atık %1.6 [0.9; 2.8] | boş/gör 0.05 [0.03; 0.09] | atıksız FP/gör 0.12 [0.06; 0.21]
+Fark (artırmalı − artırmasız), puan; * = aralık sıfırı içermiyor:
+  atık yakalama (doğrulama eşiklerinde)      : +1.8 [-4.1; +9.1]
+  canlıyı atık sanma (doğrulama eşiklerinde) : +0.2 [-1.0; +1.6]
+  eğri karşılaştırması, canlı ≤ %2 iken en yüksek yakalama: +1.8 [-10.3; +12.9]
+
+=== İKİNCİL (önceden bildirilmiş): test kümesi ===
+YOLO26s, 640, fiziksel artırma (eşik 0.50): yakalama %49.6 [40.3; 61.9] | kesinlik %80.0 [69.9; 89.2] | canlı→atık %1.1 [0.4; 2.0] | boş/gör 0.16 [0.08; 0.28] | atıksız FP/gör 0.20 [0.06; 0.41]
+YOLO26s, 640, artırmasız (kontrol) (eşik 0.55): yakalama %49.2 [39.0; 62.3] | kesinlik %79.9 [71.1; 90.5] | canlı→atık %1.7 [0.6; 3.0] | boş/gör 0.14 [0.06; 0.23] | atıksız FP/gör 0.23 [0.06; 0.61]
+Fark (artırmalı − artırmasız), puan; * = aralık sıfırı içermiyor:
+  atık yakalama (doğrulama eşiklerinde)      : +0.4 [-1.4; +2.8]
+  canlıyı atık sanma (doğrulama eşiklerinde) : -0.6 [-1.1; -0.1]*
+  eğri karşılaştırması, canlı ≤ %2 iken en yüksek yakalama: +3.5 [-0.8; +7.8]

@@ -1,0 +1,5 @@
+SeaClear2.0 EKLENMİŞ SET (taban uc_son_guclu): 12184 eğitim görüntüsü (tabanda 11808); val ve test birebir aynı
+  çok balıklı, alınmadı: 139
+  çakışma şüphesi, alınmadı: 173
+  alınan kare: 188
+  yeni kutular (kopyasız): atık 2018, canlı 2061, robot 0

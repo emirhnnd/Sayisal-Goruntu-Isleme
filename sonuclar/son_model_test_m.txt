@@ -1,0 +1,2 @@
+TEST (tek sefer) | YOLO26m, 640, fiziksel artırma | eşik doğrulamada sabitlendi | 1838 görüntü, 17 çekim grubu | merkez ölçütü | bootstrap grup düzeyinde, 2000 tekrar, %95
+Test (eşik 0.50): yakalama %51.1 [40.9; 63.8] | kesinlik %78.4 [68.6; 87.9] | canlı→atık %1.5 [0.4; 2.6] | boş/gör 0.17 [0.10; 0.28] | atıksız FP/gör 0.23 [0.06; 0.49]

@@ -1,0 +1,26 @@
+ETİKET SAYIMI (veri/uc_son) | boyut: 640 ölçeğinde kısa kenar, piksel | hiçbir etiket değiştirilmedi
+
+küme / kaynak / sınıf             kutu   <1 px   <2 px   <4 px   <8 px
+train / SeaClear / atık           7663     138     152     159     217
+train / SeaClear / canlı          5786       0       0       0      32
+train / SeaClear / robot           268       0       0       0       0
+train / TrashCan / atık           4376       0       0       0       4
+train / TrashCan / canlı          1980       0       0       0       4
+train / TrashCan / robot          2372       0       0       0       9
+    etiketi boş görüntü: TrashCan 0/5054, SeaClear 0/4667
+val / SeaClear / atık             1705      27      29      32      58
+val / SeaClear / canlı            1553       0       0       0      67
+val / SeaClear / robot             184       4       5       5       5
+val / TrashCan / atık              964       0       0       0       0
+val / TrashCan / canlı             275       0       0       0       0
+val / TrashCan / robot             564       0       0       0       0
+    etiketi boş görüntü: TrashCan 0/1137, SeaClear 0/1096
+test / SeaClear / atık            2671      57      73      80     109
+test / SeaClear / canlı           3956       0       0      20     341
+test / SeaClear / robot            278       0       0       3       4
+    etiketi boş görüntü: SeaClear 0/1838
+
+Eğitimde kısa kenarı < 4 px kutu: 159, 119 farklı görüntüde. En çok olan çekimler:
+    132  Cam1_16_26_03_10_11_2020.mp4
+     21  Cam1_16_23_22_10_11_2020.mp4
+      6  

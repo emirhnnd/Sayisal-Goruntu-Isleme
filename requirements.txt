@@ -1,0 +1,10 @@
+numpy
+opencv-python
+scikit-image
+matplotlib
+pillow
+h5py
+pyyaml
+tqdm
+pandas
+ultralytics==8.4.226

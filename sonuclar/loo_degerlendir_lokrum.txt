@@ -1,0 +1,35 @@
+Dışarıda bırakılan yer: lokrum | 726 kare, 11 video/çekim grubu | bootstrap: video düzeyinde, 2000 tekrar
+
+=== Güven 0.25 | ölçüt: katı ===
+yöntem     n     yakalama %     kesinlik %  boş alarm/gör.   canlı→atık %
+ham        1     5.3 ±  0.0    61.8 ±  0.0     0.07 ± 0.00     0.1 ±  0.0
+gwclahe    1     6.8 ±  0.0    40.3 ±  0.0     0.07 ± 0.00     0.3 ±  0.0
+fiziksel   1     8.7 ±  0.0    50.7 ±  0.0     0.08 ± 0.00     0.0 ±  0.0
+  gwclahe − ham: yakalama [-1.4, +3.6]  | kesinlik [-49.7, -3.1]* | boş/gör. [-0.0, +0.0]  | canlı→atık [-0.7, +1.6] 
+  fiziksel − ham: yakalama [-1.3, +6.7]  | kesinlik [-27.1, +1.7]  | boş/gör. [-0.0, +0.0]  | canlı→atık [-1.3, +0.0] 
+
+=== Güven 0.25 | ölçüt: merkez ===
+yöntem     n     yakalama %     kesinlik %  boş alarm/gör.   canlı→atık %
+ham        1     6.3 ±  0.0    73.5 ±  0.0     0.04 ± 0.00     0.1 ±  0.0
+gwclahe    1     7.3 ±  0.0    43.3 ±  0.0     0.06 ± 0.00     0.3 ±  0.0
+fiziksel   1     9.5 ±  0.0    55.6 ±  0.0     0.06 ± 0.00     0.0 ±  0.0
+  gwclahe − ham: yakalama [-2.2, +3.4]  | kesinlik [-56.6, -10.9]* | boş/gör. [-0.0, +0.1]  | canlı→atık [-0.7, +1.6] 
+  fiziksel − ham: yakalama [-2.3, +6.9]  | kesinlik [-35.5, -4.8]* | boş/gör. [-0.0, +0.0]  | canlı→atık [-1.3, +0.0] 
+
+=== Güven 0.50 | ölçüt: katı ===
+yöntem     n     yakalama %     kesinlik %  boş alarm/gör.   canlı→atık %
+ham        1     3.5 ±  0.0    72.4 ±  0.0     0.03 ± 0.00     0.1 ±  0.0
+gwclahe    1     3.1 ±  0.0    45.8 ±  0.0     0.02 ± 0.00     0.1 ±  0.0
+fiziksel   1     4.9 ±  0.0    64.7 ±  0.0     0.02 ± 0.00     0.0 ±  0.0
+  gwclahe − ham: yakalama [-2.0, +0.9]  | kesinlik [-51.9, +1.9]  | boş/gör. [-0.0, +0.0]  | canlı→atık [-1.3, +0.1] 
+  fiziksel − ham: yakalama [-3.3, +4.0]  | kesinlik [-33.2, +12.3]  | boş/gör. [-0.0, +0.0]  | canlı→atık [-1.3, +0.0] 
+
+=== Güven 0.50 | ölçüt: merkez ===
+yöntem     n     yakalama %     kesinlik %  boş alarm/gör.   canlı→atık %
+ham        1     3.9 ±  0.0    81.6 ±  0.0     0.02 ± 0.00     0.1 ±  0.0
+gwclahe    1     3.2 ±  0.0    47.7 ±  0.0     0.01 ± 0.00     0.1 ±  0.0
+fiziksel   1     5.1 ±  0.0    67.2 ±  0.0     0.01 ± 0.00     0.0 ±  0.0
+  gwclahe − ham: yakalama [-2.8, +1.1]  | kesinlik [-60.9, -5.7]* | boş/gör. [-0.0, +0.0]  | canlı→atık [-1.3, +0.1] 
+  fiziksel − ham: yakalama [-4.0, +3.9]  | kesinlik [-40.7, +4.0]  | boş/gör. [-0.0, +0.0]  | canlı→atık [-1.3, +0.0] 
+
+* = %95 aralık sıfırı içermiyor. Yakalama, kesinlik, canlı→atık yüzde puanı; boş alarm görüntü başına.

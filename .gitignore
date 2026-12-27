@@ -1,0 +1,46 @@
+# Yalnız aşağıda izin verilenler depoya girer (veri setleri, raporlar ve .venv girmez)
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/src/
+!/tests/
+!/sonuclar/
+!/agirliklar/
+!/runs/
+__pycache__/
+
+# sonuçlar: metin, tablo, grafik ve üç demo videosu
+/sonuclar/*
+!/sonuclar/*.txt
+!/sonuclar/*.csv
+!/sonuclar/sekil_*.png
+!/sonuclar/test_ek_etiket.json
+!/sonuclar/boru_deney.json
+!/sonuclar/demo/
+/sonuclar/sabah_ciktilar.txt
+/sonuclar/sekil_gorsel.png
+/sonuclar/demo/*
+!/sonuclar/demo/Cam1_16_28_15_10_11_2020_3of5_duzelt_hist.*
+!/sonuclar/demo/sis_ortak.*
+!/sonuclar/demo/yeni_sahne_robotun_gordugu.mp4
+!/sonuclar/demo/su_ornek.jpg
+
+# demoları çalıştırmak için gereken ağırlıklar
+/agirliklar/*
+!/agirliklar/karisik_en_iyi.pt
+!/agirliklar/karisik_uieb.pt
+!/agirliklar/sis_en_iyi.pt
+!/agirliklar/sis_yolo_sisli.pt
+/runs/*
+!/runs/detect/
+/runs/detect/*
+!/runs/detect/uc_son_m_guclu/
+!/runs/detect/uc_son_m_atik/
+!/runs/detect/uc_son_m_duzelt/
+/runs/detect/uc_son_m_*/*
+!/runs/detect/uc_son_m_*/weights/
+/runs/detect/uc_son_m_*/weights/*
+!/runs/detect/uc_son_m_guclu/weights/best.pt
+!/runs/detect/uc_son_m_atik/weights/best.pt
+!/runs/detect/uc_son_m_duzelt/weights/last.pt

@@ -1,0 +1,2 @@
+Ağırlık: karisik_en_iyi.pt (eğitim ortamı: karisik, epoch 29) | test ortamı: sis | örnek: 1530
+PSNR 28.70 | SSIM 0.937 | t MAE 0.0314 | B MAE 0.0340

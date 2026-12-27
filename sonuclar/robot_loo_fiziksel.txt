@@ -1,0 +1,17 @@
+Model: runs/detect/loo_fiziksel/weights/best.pt | veri: seaclear_loo_marseille_fiziksel/test | 3441 görüntü | IoU ≥ 0,5
+
+Güven eşiği 0.25
+  Atık yakalama                   14.1 %
+  Yanlış toplama (canlı/bitki)     nan %
+  Atık kesinliği                  32.5 %
+  Gerçek atık / canlı-bitki kutusu  3923 / 0
+  Robot parçası atık sanıldı        0
+  Hiçbir nesneye denk gelmeyen atık alarmı  1150 (0.33 / görüntü)
+
+Güven eşiği 0.50
+  Atık yakalama                    6.7 %
+  Yanlış toplama (canlı/bitki)     nan %
+  Atık kesinliği                  53.3 %
+  Gerçek atık / canlı-bitki kutusu  3923 / 0
+  Robot parçası atık sanıldı        0
+  Hiçbir nesneye denk gelmeyen atık alarmı  229 (0.07 / görüntü)

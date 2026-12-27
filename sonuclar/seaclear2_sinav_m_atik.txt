@@ -1,0 +1,8 @@
+SeaClear2.0 EK 6 SINAVI (kare no >= 5000) | 182 kare, 776 atık, 8639 canlı etiketi
+  m_atik   (eşik 0.45): yakalama %34.3 [26.6; 41.7] | kesinlik %90.8 [87.3; 94.0] | canlı→atık %0.2 [0.1; 0.3]
+  m_guclu  (eşik 0.45): yakalama %11.9 [7.2; 16.9] | kesinlik %96.8 [93.1; 100.0] | canlı→atık %0.0 [0.0; 0.1]
+  fark m_atik − m_guclu (puan): yakalama +22.4 [14.6; 30.8] | kesinlik -6.1 [-10.9; -0.4] | canlı→atık +0.1 [0.0; 0.3]
+  m_atik, atık boyutuna göre yakalama (640 ölçeği): 0-16 px %21 (104) | 16-32 px %22 (198) | 32-64 px %41 (263) | 64-128 px %47 (120) | 128- px %41 (91)
+  doğrulama yakalama: m_atik %40.5, m_guclu %48.2 | iki kümenin ortalaması: m_atik %37.4, m_guclu %30.0 | hız 52 FPS
+  ortalama yakalama en az +1 puan: evet | sınavda fark aralığı > 0: evet | sınavda canlı→atık <= %2: evet | en az 25 FPS: evet
+KARAR: m_atik koşulları sağladı (EK 6-7: koşulu sağlayanlardan ortalama yakalaması en yüksek olan son model; hiçbiri sağlamazsa m_guclu)

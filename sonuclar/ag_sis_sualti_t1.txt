@@ -1,0 +1,2 @@
+Ağırlık: sis_en_iyi.pt (eğitim ortamı: sis, epoch 25) | test ortamı: sualti | örnek: 1530
+PSNR 12.45 | SSIM 0.658 | t MAE 0.3852 | B MAE 0.3592

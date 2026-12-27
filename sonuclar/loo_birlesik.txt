@@ -1,0 +1,66 @@
+Birleşik LOO değerlendirmesi | yerler: marseille (5 grup), lokrum (11 grup), bistrina (39 grup), jakljan (5 grup)
+Fark = yöntem − ham (yüzde puanı; boş alarm görüntü başına). Birleşik = yerlerin eşit ağırlıklı ortalaması, tabakalı bootstrap 2000 tekrar, %95 aralık. * = sıfırı içermiyor.
+
+=== Güven 0.25 | ölçüt: katı ===
+                           marseille |                     lokrum |                   bistrina |                    jakljan
+ham       yak  8.3 kes 13.9 can    - | yak  5.3 kes 61.8 can  0.1 | yak 20.8 kes 49.7 can  3.3 | yak 27.9 kes 48.0 can  2.9
+gwclahe   yak 12.3 kes 41.9 can    - | yak  6.8 kes 40.3 can  0.3 | yak 20.5 kes 52.9 can  2.3 | yak 14.7 kes 30.1 can  1.0
+fiziksel  yak 14.1 kes 32.4 can    - | yak  8.7 kes 50.7 can  0.0 | yak 15.0 kes 51.1 can  1.3 | yak 31.4 kes 43.0 can  2.9
+  gwclahe − ham:
+    yakalama    mars  +4.0  lokr  +1.5  bist  -0.3  jakl -13.2 | artı 2/4 | birleşik  -2.0 [ -4.8,  -0.2]*
+    kesinlik    mars +28.0  lokr -21.5  bist  +3.2  jakl -17.9 | artı 2/4 | birleşik  -2.0 [-10.3,  +6.4] 
+    boş/gör.    mars  -0.4  lokr  +0.0  bist  -0.0  jakl  +0.1 | artı 2/4 | birleşik  -0.1 [ -0.2,  +0.0] 
+    canlı→atık  mars —  lokr  +0.2  bist  -1.0  jakl  -2.0 | artı 1/3 | birleşik  -0.9 [ -4.8,  +0.0] 
+  fiziksel − ham:
+    yakalama    mars  +5.8  lokr  +3.4  bist  -5.9  jakl  +3.5 | artı 3/4 | birleşik  +1.7 [ -2.5,  +5.1] 
+    kesinlik    mars +18.5  lokr -11.0  bist  +1.4  jakl  -5.0 | artı 2/4 | birleşik  +1.0 [ -4.9,  +7.1] 
+    boş/gör.    mars  -0.3  lokr  +0.0  bist  -0.1  jakl  +0.2 | artı 2/4 | birleşik  -0.0 [ -0.1,  +0.0] 
+    canlı→atık  mars —  lokr  -0.1  bist  -2.0  jakl  +0.0 | artı 0/3 | birleşik  -0.7 [ -1.2,  -0.4]*
+
+=== Güven 0.25 | ölçüt: merkez ===
+                           marseille |                     lokrum |                   bistrina |                    jakljan
+ham       yak 12.3 kes 20.5 can    - | yak  6.3 kes 73.5 can  0.1 | yak 25.5 kes 60.8 can  3.7 | yak 29.3 kes 50.5 can  6.9
+gwclahe   yak 12.7 kes 43.2 can    - | yak  7.3 kes 43.3 can  0.3 | yak 26.1 kes 67.3 can  2.6 | yak 15.8 kes 32.5 can  2.0
+fiziksel  yak 15.9 kes 36.5 can    - | yak  9.5 kes 55.6 can  0.0 | yak 18.4 kes 62.9 can  1.6 | yak 33.4 kes 45.8 can  4.9
+  gwclahe − ham:
+    yakalama    mars  +0.4  lokr  +1.0  bist  +0.6  jakl -13.5 | artı 3/4 | birleşik  -2.9 [ -5.7,  -0.6]*
+    kesinlik    mars +22.7  lokr -30.2  bist  +6.5  jakl -18.0 | artı 2/4 | birleşik  -4.8 [-11.6,  +3.8] 
+    boş/gör.    mars  -0.4  lokr  +0.0  bist  -0.0  jakl  +0.1 | artı 2/4 | birleşik  -0.1 [ -0.2,  +0.0] 
+    canlı→atık  mars —  lokr  +0.2  bist  -1.1  jakl  -4.9 | artı 1/3 | birleşik  -1.9 [-11.7,  +0.0] 
+  fiziksel − ham:
+    yakalama    mars  +3.6  lokr  +3.2  bist  -7.1  jakl  +4.1 | artı 3/4 | birleşik  +0.9 [ -3.3,  +5.1] 
+    kesinlik    mars +16.0  lokr -18.0  bist  +2.0  jakl  -4.7 | artı 2/4 | birleşik  -1.2 [ -7.1,  +6.1] 
+    boş/gör.    mars  -0.2  lokr  +0.0  bist  -0.0  jakl  +0.2 | artı 2/4 | birleşik  -0.0 [ -0.1,  +0.1] 
+    canlı→atık  mars —  lokr  -0.1  bist  -2.1  jakl  -2.0 | artı 0/3 | birleşik  -1.4 [ -5.4,  -0.5]*
+
+=== Güven 0.50 | ölçüt: katı ===
+                           marseille |                     lokrum |                   bistrina |                    jakljan
+ham       yak  2.8 kes 10.6 can    - | yak  3.5 kes 72.4 can  0.1 | yak 12.0 kes 67.2 can  1.3 | yak 17.6 kes 52.2 can  2.0
+gwclahe   yak  5.0 kes 51.3 can    - | yak  3.1 kes 45.8 can  0.1 | yak 14.7 kes 66.3 can  1.1 | yak  6.7 kes 29.5 can  1.0
+fiziksel  yak  6.7 kes 53.2 can    - | yak  4.9 kes 64.7 can  0.0 | yak  8.3 kes 65.6 can  0.5 | yak 13.8 kes 54.7 can  2.9
+  gwclahe − ham:
+    yakalama    mars  +2.2  lokr  -0.4  bist  +2.7  jakl -10.9 | artı 2/4 | birleşik  -1.6 [ -4.2,  -0.0]*
+    kesinlik    mars +40.7  lokr -26.6  bist  -0.9  jakl -22.7 | artı 1/4 | birleşik  -2.4 [-13.2,  +9.2] 
+    boş/gör.    mars  -0.2  lokr  -0.0  bist  +0.0  jakl  +0.0 | artı 2/4 | birleşik  -0.0 [ -0.1,  +0.0] 
+    canlı→atık  mars —  lokr  +0.0  bist  -0.1  jakl  -1.0 | artı 0/3 | birleşik  -0.4 [ -2.4,  +0.1] 
+  fiziksel − ham:
+    yakalama    mars  +3.8  lokr  +1.4  bist  -3.8  jakl  -3.8 | artı 2/4 | birleşik  -0.6 [ -3.9,  +2.4] 
+    kesinlik    mars +42.5  lokr  -7.7  bist  -1.7  jakl  +2.5 | artı 2/4 | birleşik  +8.9 [ -3.5, +20.3] 
+    boş/gör.    mars  -0.2  lokr  -0.0  bist  -0.0  jakl  -0.0 | artı 0/4 | birleşik  -0.1 [ -0.1,  -0.0]*
+    canlı→atık  mars —  lokr  -0.1  bist  -0.8  jakl  +1.0 | artı 1/3 | birleşik  +0.0 [ -0.5,  +2.0] 
+
+=== Güven 0.50 | ölçüt: merkez ===
+                           marseille |                     lokrum |                   bistrina |                    jakljan
+ham       yak  6.0 kes 22.8 can    - | yak  3.9 kes 81.6 can  0.1 | yak 13.6 kes 76.1 can  1.4 | yak 18.8 kes 55.7 can  3.9
+gwclahe   yak  5.2 kes 52.6 can    - | yak  3.2 kes 47.7 can  0.1 | yak 17.4 kes 78.5 can  1.2 | yak  7.0 kes 30.8 can  2.0
+fiziksel  yak  7.0 kes 55.8 can    - | yak  5.1 kes 67.2 can  0.0 | yak  9.4 kes 74.7 can  0.5 | yak 14.1 kes 55.8 can  2.9
+  gwclahe − ham:
+    yakalama    mars  -0.8  lokr  -0.7  bist  +3.8  jakl -11.7 | artı 1/4 | birleşik  -2.4 [ -4.8,  -0.6]*
+    kesinlik    mars +29.8  lokr -33.9  bist  +2.4  jakl -24.9 | artı 2/4 | birleşik  -6.6 [-14.6,  +4.2] 
+    boş/gör.    mars  -0.2  lokr  -0.0  bist  +0.0  jakl  +0.1 | artı 2/4 | birleşik  -0.0 [ -0.1,  +0.0] 
+    canlı→atık  mars —  lokr  +0.0  bist  -0.2  jakl  -2.0 | artı 0/3 | birleşik  -0.7 [ -4.7,  +0.1] 
+  fiziksel − ham:
+    yakalama    mars  +1.0  lokr  +1.1  bist  -4.2  jakl  -4.7 | artı 2/4 | birleşik  -1.7 [ -5.0,  +2.1] 
+    kesinlik    mars +33.0  lokr -14.4  bist  -1.4  jakl  +0.2 | artı 2/4 | birleşik  +4.3 [ -6.1, +18.2] 
+    boş/gör.    mars  -0.2  lokr  -0.0  bist  +0.0  jakl  -0.0 | artı 1/4 | birleşik  -0.0 [ -0.1,  -0.0]*
+    canlı→atık  mars —  lokr  -0.1  bist  -0.8  jakl  -1.0 | artı 0/3 | birleşik  -0.6 [ -2.6,  -0.2]*

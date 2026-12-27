@@ -1,0 +1,31 @@
+3 sınıflı modeller | merkez ölçütü | görülmemiş yer testi | bootstrap: çekim grubu, 2000 tekrar, %95 aralık; * = sıfırı içermiyor
+
+=== bistrina (3090 kare, 39 çekim grubu) ===
+                             eşik 0,25: yakalama  kesinlik  boş/gör.  canlı→atık | canlı≤%2 yakalama canlı≤%5 yakalama
+16 sınıf, ham                               25.5      60.8      0.19         3.7 |              15.7              29.2
+16 sınıf, fiziksel onarım                   18.4      62.9      0.15         1.6 |              18.4              27.3
+3 sınıf, ham                                28.3      61.1      0.16         5.5 |              16.2              25.3
+3 sınıf, fiziksel artırma                   27.9      68.1      0.16         2.5 |              24.4              36.8
+3 sınıf, ham (tohum 1)                      23.2      71.5      0.10         2.4 |              20.3              33.1
+3 sınıf, fiz. artırma (tohum 1)                 26.2      67.4      0.14         2.9 |              21.5              31.0
+  Farklar (en yüksek yakalama, aynı canlı hata sınırında):
+    3 sınıf, ham − 16 sınıf, ham: canlı≤%2:  +0.5 [ -4.9,  +3.8]  | canlı≤%5:  -3.9 [ -9.9,  +1.4] 
+    3 sınıf, fiziksel artırma − 3 sınıf, ham: canlı≤%2:  +8.2 [ +5.1, +13.2]* | canlı≤%5: +11.5 [ +5.0, +15.0]*
+    3 sınıf, fiziksel artırma − 16 sınıf, ham: canlı≤%2:  +8.7 [ +3.7, +13.6]* | canlı≤%5:  +7.7 [ +0.1, +12.6]*
+    3 sınıf, fiz. artırma (tohum 1) − 3 sınıf, ham (tohum 1): canlı≤%2:  +1.2 [ -2.7,  +4.8]  | canlı≤%5:  -2.1 [ -3.9,  +4.4] 
+    3 sınıf, ham (tohum 1) − 3 sınıf, ham: canlı≤%2:  +4.2 [ +0.4, +10.3]* | canlı≤%5:  +7.8 [ +0.3, +11.0]*
+    3 sınıf, fiz. artırma (tohum 1) − 3 sınıf, fiziksel artırma: canlı≤%2:  -2.8 [ -6.0,  +0.2]  | canlı≤%5:  -5.8 [ -7.7,  +0.2] 
+  2 tohum ortalaması, 3 sınıf, fiziksel artırma − 3 sınıf, ham: canlı≤%2:  +4.7 [ +2.4,  +7.7]* | canlı≤%5:  +4.7 [ +1.9,  +8.4]*
+
+=== lokrum (726 kare, 11 çekim grubu) ===
+                             eşik 0,25: yakalama  kesinlik  boş/gör.  canlı→atık | canlı≤%2 yakalama canlı≤%5 yakalama
+16 sınıf, ham                                6.3      73.5      0.04         0.1 |              11.3              11.3
+16 sınıf, fiziksel onarım                    9.5      55.6      0.06         0.0 |              21.9              21.9
+3 sınıf, ham                                 8.0      73.0      0.05         0.7 |              14.4              14.4
+3 sınıf, fiziksel artırma                    9.9      70.9      0.05         0.0 |              15.0              15.0
+  Farklar (en yüksek yakalama, aynı canlı hata sınırında):
+    3 sınıf, ham − 16 sınıf, ham: canlı≤%2:  +3.2 [ -3.1,  +6.3]  | canlı≤%5:  +3.2 [ -1.4,  +6.1] 
+    3 sınıf, fiziksel artırma − 3 sınıf, ham: canlı≤%2:  +0.6 [ -6.7,  +6.2]  | canlı≤%5:  +0.6 [ -6.8,  +5.9] 
+    3 sınıf, fiziksel artırma − 16 sınıf, ham: canlı≤%2:  +3.7 [ -7.5, +11.9]  | canlı≤%5:  +3.7 [ -7.5, +11.7] 
+
+Okuma: üst panelde sol-üstte kalan eğri daha iyi (aynı canlı hatasında daha çok atık); alt panelde sağ-üstte kalan daha iyi (aynı yakalamada daha az boş alarm). Kesikli = 16 sınıf, düz = 3 sınıf.

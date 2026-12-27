@@ -1,0 +1,53 @@
+Veri: seaclear_ft | modeller SeaClear eğitim kümesiyle ince ayarlandı
+Görüntü bazında analiz | 1838 test görüntüsü, 17 video | bootstrap: 2000 tekrar, video düzeyinde, eşleştirilmiş
+
+=== Güven eşiği 0.25 ===
+Ölçüt                      Ham  GW+CLAHE  Fiziksel
+Atık yakalama            50.1%     51.7%     49.4%
+Canlıyı atık sanma        2.2%      1.8%      1.3%
+Atık kesinliği           69.8%     64.5%     63.2%
+
+Fark (onarım − ham), yüzde puan, 95 % bootstrap aralığı:
+  GW + CLAHE      Atık yakalama            +1.6  [  -2.5,   +5.2]  belirsiz (aralık 0'ı içeriyor)
+  GW + CLAHE      Canlıyı atık sanma       -0.4  [  -2.0,   +1.1]  belirsiz (aralık 0'ı içeriyor)
+  GW + CLAHE      Atık kesinliği           -5.3  [ -13.2,   +1.5]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Atık yakalama            -0.7  [  -4.0,   +2.3]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Canlıyı atık sanma       -1.0  [  -3.2,   +0.6]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Atık kesinliği           -6.5  [ -12.4,   +0.9]  belirsiz (aralık 0'ı içeriyor)
+
+Görüntü bazında (robot açısından), onarım hama göre:
+  GW + CLAHE      yardım  207 (11.3%) | zarar  188 (10.2%) | karışık   3 | etkisiz 1440 (78.3%)  / 1838
+  Fiziksel onarım yardım  198 (10.8%) | zarar  205 (11.2%) | karışık   4 | etkisiz 1431 (77.9%)  / 1838
+
+Yer bazında (nokta tahmini; yakalama / canlıyı atık sanma / kesinlik):
+  bistrina   n= 776 atık= 1184 canlı= 3214 | Ham 53.9/ 1.1/69.6 | GW + CLAHE 54.1/ 1.5/65.9 | Fiziksel onarım 52.3/ 1.3/66.5
+  jakljan    n=  48 atık=  113 canlı=   15 | Ham 36.3/ 0.0/71.9 | GW + CLAHE 55.8/ 6.7/67.7 | Fiziksel onarım 46.0/ 0.0/86.7
+  lokrum     n= 180 atık=  486 canlı=  694 | Ham 62.6/ 7.6/77.0 | GW + CLAHE 63.6/ 3.2/73.9 | Fiziksel onarım 58.8/ 1.0/81.2
+  marseille  n= 803 atık=  796 canlı=    0 | Ham 39.8/ nan/65.1 | GW + CLAHE 40.8/ nan/55.1 | Fiziksel onarım 40.3/ nan/49.8
+  slano      n=  31 atık=   92 canlı=   33 | Ham 42.4/ 0.0/61.9 | GW + CLAHE 47.8/ 3.0/62.9 | Fiziksel onarım 45.7/ 3.0/42.4
+
+=== Güven eşiği 0.50 ===
+Ölçüt                      Ham  GW+CLAHE  Fiziksel
+Atık yakalama            41.7%     40.4%     40.8%
+Canlıyı atık sanma        1.1%      0.9%      0.7%
+Atık kesinliği           80.6%     76.6%     78.3%
+
+Fark (onarım − ham), yüzde puan, 95 % bootstrap aralığı:
+  GW + CLAHE      Atık yakalama            -1.3  [  -8.7,   +4.7]  belirsiz (aralık 0'ı içeriyor)
+  GW + CLAHE      Canlıyı atık sanma       -0.3  [  -1.6,   +0.8]  belirsiz (aralık 0'ı içeriyor)
+  GW + CLAHE      Atık kesinliği           -4.0  [ -13.7,   +3.4]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Atık yakalama            -0.9  [  -5.9,   +3.5]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Canlıyı atık sanma       -0.4  [  -2.0,   +0.6]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Atık kesinliği           -2.3  [  -6.3,   +3.1]  belirsiz (aralık 0'ı içeriyor)
+
+Görüntü bazında (robot açısından), onarım hama göre:
+  GW + CLAHE      yardım  200 (10.9%) | zarar  231 (12.6%) | karışık   4 | etkisiz 1403 (76.3%)  / 1838
+  Fiziksel onarım yardım  201 (10.9%) | zarar  214 (11.6%) | karışık   1 | etkisiz 1422 (77.4%)  / 1838
+
+Yer bazında (nokta tahmini; yakalama / canlıyı atık sanma / kesinlik):
+  bistrina   n= 776 atık= 1184 canlı= 3214 | Ham 43.1/ 0.4/82.0 | GW + CLAHE 43.5/ 0.8/81.2 | Fiziksel onarım 40.4/ 0.8/79.0
+  jakljan    n=  48 atık=  113 canlı=   15 | Ham 24.8/ 0.0/84.8 | GW + CLAHE 35.4/ 0.0/83.3 | Fiziksel onarım 23.0/ 0.0/89.7
+  lokrum     n= 180 atık=  486 canlı=  694 | Ham 56.4/ 4.3/87.8 | GW + CLAHE 49.8/ 1.0/87.7 | Fiziksel onarım 49.6/ 0.3/91.3
+  marseille  n= 803 atık=  796 canlı=    0 | Ham 34.5/ nan/72.0 | GW + CLAHE 32.5/ nan/61.5 | Fiziksel onarım 39.6/ nan/70.6
+  slano      n=  31 atık=   92 canlı=   33 | Ham 29.3/ 0.0/81.8 | GW + CLAHE 25.0/ 3.0/76.7 | Fiziksel onarım 32.6/ 0.0/62.5
+

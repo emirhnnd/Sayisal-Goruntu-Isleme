@@ -1,0 +1,4 @@
+ETİKET DENEYİ: eğitim etiketleri (val ve test birebir aynı, dosya dosya kontrol edildi)
+  cevaplanan soru 467/467 (elle eklenen kutu 1): emin_degil 292, atik 95, atik_degil 52, atik_kutu_kotu 14, baska 14
+  eklenen atık kutusu 239 | silinen çöp kutu 152 | etiketsiz kalan görüntü 0
+  yeni set: veri/uc_son_art_temiz

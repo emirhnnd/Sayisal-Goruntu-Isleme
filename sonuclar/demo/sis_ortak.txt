@@ -1,0 +1,5 @@
+86900-594991412.mp4 | 1040 kare, 34.7 saniye | saniye olarak, ilki aracı ilk görme anı
+Formülümüzle eğitilen YOLO: 16.72
+Hazır YOLO: 20.02
+Far uyarısı (ek katman): 15.62
+Bizim YOLO hazır YOLO'dan 3.3 sn önce gördü.

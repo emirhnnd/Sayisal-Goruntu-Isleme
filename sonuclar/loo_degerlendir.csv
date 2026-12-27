@@ -1,0 +1,13 @@
+esik,olcut,yontem,tohum_sayisi,yakalama,kesinlik,bos_per_goruntu
+0.25,katı,ham,1,0.0831,0.1390,0.5870
+0.25,katı,gwclahe,1,0.1231,0.4189,0.1947
+0.25,katı,fiziksel,1,0.1410,0.3243,0.3348
+0.25,merkez,ham,1,0.1226,0.2050,0.5414
+0.25,merkez,gwclahe,1,0.1269,0.4319,0.1845
+0.25,merkez,fiziksel,1,0.1586,0.3648,0.3142
+0.5,katı,ham,1,0.0280,0.1063,0.2688
+0.5,katı,gwclahe,1,0.0505,0.5130,0.0546
+0.5,katı,fiziksel,1,0.0665,0.5316,0.0668
+0.5,merkez,ham,1,0.0602,0.2280,0.2316
+0.5,merkez,gwclahe,1,0.0517,0.5259,0.0511
+0.5,merkez,fiziksel,1,0.0698,0.5580,0.0631

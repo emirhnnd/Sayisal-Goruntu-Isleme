@@ -1,0 +1,17 @@
+Model: runs/detect/sc_gwclahe_t2/weights/best.pt | veri: seaclear_ft_grayworld_clahe/test | 1838 görüntü | IoU ≥ 0,5
+
+Güven eşiği 0.25
+  Atık yakalama                   51.1 %
+  Yanlış toplama (canlı/bitki)     1.9 %
+  Atık kesinliği                  61.7 %
+  Gerçek atık / canlı-bitki kutusu  2671 / 3956
+  Robot parçası atık sanıldı        2
+  Hiçbir nesneye denk gelmeyen atık alarmı  770 (0.42 / görüntü)
+
+Güven eşiği 0.50
+  Atık yakalama                   43.5 %
+  Yanlış toplama (canlı/bitki)     0.8 %
+  Atık kesinliği                  73.5 %
+  Gerçek atık / canlı-bitki kutusu  2671 / 3956
+  Robot parçası atık sanıldı        1
+  Hiçbir nesneye denk gelmeyen atık alarmı  387 (0.21 / görüntü)

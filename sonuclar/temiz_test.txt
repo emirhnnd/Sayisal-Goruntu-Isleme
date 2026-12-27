@@ -1,0 +1,25 @@
+TEMİZ TEST (EK 13) | eşikler önceden sabit, model seçimini değiştirmez | [%95 aralık, kayıt düzeyinde bootstrap]
+
+SeaClear test, tümü | 1838 görüntü, 17 kayıt/grup, 2671 atık, 3956 canlı
+  m              (eşik 0.50): yakalama %51.1 [40.9, 63.8] | kesinlik %78.4 [68.6, 87.9] | canlı→atık %1.5 [0.4, 2.6]
+  m_guclu        (eşik 0.45): yakalama %53.1 [42.7, 65.6] | kesinlik %77.6 [66.7, 89.5] | canlı→atık %1.1 [0.6, 1.7]
+  m_atik         (eşik 0.45): yakalama %53.3 [43.4, 65.7] | kesinlik %72.8 [62.3, 88.0] | canlı→atık %1.8 [0.5, 3.5]
+  ikisi birlikte (eşik 0.55): yakalama %55.3 [44.9, 68.1] | kesinlik %73.3 [62.6, 87.9] | canlı→atık %1.4 [0.5, 2.2]
+
+SeaClear test, en yakın eğitim karesine 30 kareden uzak | 1466 görüntü, 17 kayıt/grup, 1940 atık, 2365 canlı
+  m              (eşik 0.50): yakalama %46.0 [35.0, 60.7] | kesinlik %74.3 [64.4, 86.5] | canlı→atık %1.1 [0.1, 2.5]
+  m_guclu        (eşik 0.45): yakalama %48.2 [36.9, 63.0] | kesinlik %71.8 [61.8, 87.2] | canlı→atık %1.3 [0.7, 2.2]
+  m_atik         (eşik 0.45): yakalama %48.2 [37.4, 62.3] | kesinlik %68.1 [57.7, 87.6] | canlı→atık %1.0 [0.5, 1.3]
+  ikisi birlikte (eşik 0.55): yakalama %50.3 [38.5, 65.5] | kesinlik %67.8 [57.7, 86.4] | canlı→atık %1.1 [0.6, 1.7]
+
+SeaClear test, yalnız ayrı kayıtlar | 980 görüntü, 5 kayıt/grup, 927 atık, 500 canlı
+  m              (eşik 0.50): yakalama %45.3 [32.3, 64.3] | kesinlik %67.1 [56.9, 86.7] | canlı→atık %0.2 [0.0, 0.3]
+  m_guclu        (eşik 0.45): yakalama %46.4 [32.2, 67.0] | kesinlik %61.4 [53.2, 83.3] | canlı→atık %1.4 [0.7, 4.5]
+  m_atik         (eşik 0.45): yakalama %48.4 [34.8, 68.4] | kesinlik %57.3 [49.9, 92.7] | canlı→atık %0.8 [0.0, 1.3]
+  ikisi birlikte (eşik 0.55): yakalama %49.3 [34.2, 71.4] | kesinlik %56.9 [49.8, 88.5] | canlı→atık %1.0 [0.0, 1.5]
+
+TrashCan test (son modellerin hiç görmediği videolar) | 1021 görüntü, 38 kayıt/grup, 874 atık, 550 canlı
+  m              (eşik 0.50): yakalama %53.5 [39.1, 68.3] | kesinlik %80.3 [66.6, 91.0] | canlı→atık %8.7 [1.2, 20.7]
+  m_guclu        (eşik 0.45): yakalama %53.3 [38.4, 68.0] | kesinlik %73.3 [58.8, 86.5] | canlı→atık %11.3 [1.7, 24.4]
+  m_atik         (eşik 0.45): yakalama %50.0 [35.4, 64.1] | kesinlik %80.6 [67.0, 90.9] | canlı→atık %8.7 [1.6, 19.7]
+  ikisi birlikte (eşik 0.55): yakalama %54.2 [39.1, 68.9] | kesinlik %75.5 [62.9, 87.0] | canlı→atık %9.3 [1.6, 19.7]

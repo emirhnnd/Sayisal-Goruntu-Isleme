@@ -1,0 +1,35 @@
+Marsilya'yı dışarıda bırakma | 3441 kare, 5 video | bootstrap: video düzeyinde, 2000 tekrar
+
+=== Güven 0.25 | ölçüt: katı ===
+yöntem     n     yakalama %     kesinlik %  boş alarm/gör.
+ham        1     8.3 ±  0.0    13.9 ±  0.0     0.59 ± 0.00
+gwclahe    1    12.3 ±  0.0    41.9 ±  0.0     0.19 ± 0.00
+fiziksel   1    14.1 ±  0.0    32.4 ±  0.0     0.33 ± 0.00
+  gwclahe − ham: yakalama [+0.5, +6.5]* | kesinlik [+10.0, +40.9]* | boş/gör. [-0.7, -0.2]*
+  fiziksel − ham: yakalama [-0.1, +17.0]  | kesinlik [+1.9, +38.8]* | boş/gör. [-0.4, -0.1]*
+
+=== Güven 0.25 | ölçüt: merkez ===
+yöntem     n     yakalama %     kesinlik %  boş alarm/gör.
+ham        1    12.3 ±  0.0    20.5 ±  0.0     0.54 ± 0.00
+gwclahe    1    12.7 ±  0.0    43.2 ±  0.0     0.18 ± 0.00
+fiziksel   1    15.9 ±  0.0    36.5 ±  0.0     0.31 ± 0.00
+  gwclahe − ham: yakalama [-1.6, +6.2]  | kesinlik [+12.4, +32.3]* | boş/gör. [-0.6, -0.2]*
+  fiziksel − ham: yakalama [-1.3, +18.1]  | kesinlik [+2.9, +40.3]* | boş/gör. [-0.4, -0.1]*
+
+=== Güven 0.50 | ölçüt: katı ===
+yöntem     n     yakalama %     kesinlik %  boş alarm/gör.
+ham        1     2.8 ±  0.0    10.6 ±  0.0     0.27 ± 0.00
+gwclahe    1     5.0 ±  0.0    51.3 ±  0.0     0.05 ± 0.00
+fiziksel   1     6.7 ±  0.0    53.2 ±  0.0     0.07 ± 0.00
+  gwclahe − ham: yakalama [-0.1, +3.3]  | kesinlik [+4.3, +55.4]* | boş/gör. [-0.4, -0.1]*
+  fiziksel − ham: yakalama [-0.3, +14.1]  | kesinlik [+2.9, +76.2]* | boş/gör. [-0.3, -0.1]*
+
+=== Güven 0.50 | ölçüt: merkez ===
+yöntem     n     yakalama %     kesinlik %  boş alarm/gör.
+ham        1     6.0 ±  0.0    22.8 ±  0.0     0.23 ± 0.00
+gwclahe    1     5.2 ±  0.0    52.6 ±  0.0     0.05 ± 0.00
+fiziksel   1     7.0 ±  0.0    55.8 ±  0.0     0.06 ± 0.00
+  gwclahe − ham: yakalama [-1.9, +1.3]  | kesinlik [+10.3, +39.4]* | boş/gör. [-0.3, -0.1]*
+  fiziksel − ham: yakalama [-3.7, +14.5]  | kesinlik [+7.2, +77.5]* | boş/gör. [-0.2, -0.1]*
+
+* = %95 aralık sıfırı içermiyor. Yakalama ve kesinlik yüzde puanı, boş alarm görüntü başına.

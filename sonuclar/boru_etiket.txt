@@ -1,0 +1,1 @@
+ETİKET DÜZELTME (EK 16): 232 eğitim karesine 486 atık kutusu eklendi, zaten etiketli olduğu için atlanan 8, su bozulmalı kopya 232 | eğitim görüntüsü 11808 -> 12040 | doğrulama ve test etiketleri birebir aynı

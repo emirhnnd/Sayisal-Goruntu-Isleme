@@ -1,0 +1,6 @@
+Demo: Cam1_16_28_15_10_11_2020 | 278 kare | model m_duzelt + m_atik + histerezis (alt eşik 0.25) | güven ≥ 0.5 | zamansal doğrulama 3/5 kare | onarım her 5 karede bir | merkez ölçütü
+Hız (ilk 10 kare hariç, cuda): yalnız tespit 33.9 FPS | tespit + onarım 28.8 FPS
+Zamansal doğrulama öncesi : yakalama % 70.9 | kesinlik % 42.4 | atık tahmini 448 (kare başına 1.61) | gerçek atık kutusu 268
+Zamansal doğrulama sonrası: yakalama % 70.1 | kesinlik % 40.0 | atık tahmini 470 (kare başına 1.69) | gerçek atık kutusu 268
+Not: yukarıdaki iki satır veri setinin özgün etiketleriyledir; bu etiketlerde birçok atık eksik, bulunan gerçek atık yanlış alarm sayılıyor.
+TAMAMLANMIŞ ETİKETLE       : yakalama % 75.0 | kesinlik % 97.7 | atık tahmini 470 (kare başına 1.69) | gerçek atık kutusu 612

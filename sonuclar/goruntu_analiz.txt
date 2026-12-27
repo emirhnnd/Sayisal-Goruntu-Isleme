@@ -1,0 +1,38 @@
+Görüntü bazında analiz | 1021 test görüntüsü, 38 video | bootstrap: 2000 tekrar, video düzeyinde, eşleştirilmiş
+
+=== Güven eşiği 0.25 ===
+Ölçüt                      Ham  GW+CLAHE  Fiziksel
+Atık yakalama            40.6%     43.9%     40.4%
+Canlıyı atık sanma        8.2%     11.8%      4.2%
+Atık kesinliği           60.1%     58.4%     61.0%
+
+Fark (onarım − ham), yüzde puan, 95 % bootstrap aralığı:
+  GW + CLAHE      Atık yakalama            +3.3  [  -1.3,   +7.5]  belirsiz (aralık 0'ı içeriyor)
+  GW + CLAHE      Canlıyı atık sanma       +3.6  [  -8.1,  +23.7]  belirsiz (aralık 0'ı içeriyor)
+  GW + CLAHE      Atık kesinliği           -1.6  [ -13.0,   +7.9]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Atık yakalama            -0.2  [  -5.9,   +6.2]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Canlıyı atık sanma       -4.0  [ -18.1,  +10.1]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Atık kesinliği           +0.9  [ -10.0,  +13.3]  belirsiz (aralık 0'ı içeriyor)
+
+Görüntü bazında (robot açısından), onarım hama göre:
+  GW + CLAHE      yardım  116 (11.4%) | zarar  103 (10.1%) | karışık   1 | etkisiz  801 (78.5%)  / 1021
+  Fiziksel onarım yardım  114 (11.2%) | zarar   84 ( 8.2%) | karışık   2 | etkisiz  821 (80.4%)  / 1021
+
+=== Güven eşiği 0.50 ===
+Ölçüt                      Ham  GW+CLAHE  Fiziksel
+Atık yakalama            30.2%     31.8%     32.2%
+Canlıyı atık sanma        5.1%      6.7%      0.4%
+Atık kesinliği           73.5%     70.4%     77.0%
+
+Fark (onarım − ham), yüzde puan, 95 % bootstrap aralığı:
+  GW + CLAHE      Atık yakalama            +1.6  [  -3.2,   +5.6]  belirsiz (aralık 0'ı içeriyor)
+  GW + CLAHE      Canlıyı atık sanma       +1.6  [  -5.4,  +14.1]  belirsiz (aralık 0'ı içeriyor)
+  GW + CLAHE      Atık kesinliği           -3.2  [ -16.0,   +5.9]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Atık yakalama            +1.9  [  -4.9,   +9.9]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Canlıyı atık sanma       -4.7  [ -12.9,   +0.4]  belirsiz (aralık 0'ı içeriyor)
+  Fiziksel onarım Atık kesinliği           +3.4  [ -12.0,  +20.4]  belirsiz (aralık 0'ı içeriyor)
+
+Görüntü bazında (robot açısından), onarım hama göre:
+  GW + CLAHE      yardım   80 ( 7.8%) | zarar   75 ( 7.3%) | karışık   0 | etkisiz  866 (84.8%)  / 1021
+  Fiziksel onarım yardım   98 ( 9.6%) | zarar   57 ( 5.6%) | karışık   0 | etkisiz  866 (84.8%)  / 1021
+

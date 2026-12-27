@@ -1,0 +1,13 @@
+yer,esik,olcut,yontem,tohum_sayisi,yakalama,kesinlik,bos_per_goruntu,canli_atik_sanildi
+bistrina,0.25,katı,ham,1,0.2083,0.4972,0.2909,0.0331
+bistrina,0.25,katı,gwclahe,1,0.2049,0.5293,0.2683,0.0233
+bistrina,0.25,katı,fiziksel,1,0.1497,0.5111,0.2275,0.0134
+bistrina,0.25,merkez,ham,1,0.2549,0.6082,0.1900,0.0368
+bistrina,0.25,merkez,gwclahe,1,0.2607,0.6733,0.1521,0.0262
+bistrina,0.25,merkez,fiziksel,1,0.1841,0.6286,0.1547,0.0156
+bistrina,0.5,katı,ham,1,0.1204,0.6724,0.0696,0.0127
+bistrina,0.5,katı,gwclahe,1,0.1473,0.6631,0.1045,0.0112
+bistrina,0.5,katı,fiziksel,1,0.0825,0.6558,0.0663,0.0048
+bistrina,0.5,merkez,ham,1,0.1362,0.7610,0.0362,0.0137
+bistrina,0.5,merkez,gwclahe,1,0.1744,0.7851,0.0505,0.0120
+bistrina,0.5,merkez,fiziksel,1,0.0939,0.7466,0.0427,0.0054

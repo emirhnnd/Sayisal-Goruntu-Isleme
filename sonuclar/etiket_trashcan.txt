@@ -1,0 +1,6 @@
+TRASHCAN ETİKET TAMAMLAMA (yalnız eğitim; val ve test etiketleri birebir aynı)
+  cevaplanan soru 209/209: emin_degil 77, atik_degil 75, atik 46, atik_kutu_kotu 9, baska 2
+  eklenen atık kutusu 64 (özgün karelerde) + 23 (kopyalarda) | elle çizilen 0
+  silik atık kopyası 1564: TrashCan 700, SeaClear 700, SeaClear2.0 164
+  eğitim görüntüsü 12032 (tabanda 10468)
+  yeni set: veri/uc_son_atik2

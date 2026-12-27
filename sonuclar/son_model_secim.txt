@@ -1,0 +1,9 @@
+Son model seçimi (yalnız DOĞRULAMA kümesi) | kural: sonuclar/secim_kurali.txt
+
+YOLO26s, 640, fiziksel artırma           eşik 0.50 | yakalama % 44.8 | kesinlik % 84.7 | canlı→atık % 1.8 | boş/gör 0.08 | atıksız gör. FP/gör 0.16 | 80 FPS (p95 19.0 ms)
+YOLO26s, 960, fiziksel artırma           eşik 0.50 | yakalama % 43.7 | kesinlik % 86.0 | canlı→atık % 1.9 | boş/gör 0.06 | atıksız gör. FP/gör 0.13 | 75 FPS (p95 18.6 ms)
+YOLO26m, 640, fiziksel artırma           eşik 0.50 | yakalama % 46.0 | kesinlik % 84.2 | canlı→atık % 2.0 | boş/gör 0.08 | atıksız gör. FP/gör 0.13 | 77 FPS (p95 19.0 ms)
+
+Koşulları sağlayanlar: 640, 960, m | doğrulamada en yüksek yakalama: m (%46.0)
+SEÇİLEN MODEL: m (YOLO26m, 640, fiziksel artırma), eşik 0.50
+Sonraki adım (tek sefer): python src/son_model_degerlendir.py test --model m

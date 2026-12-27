@@ -1,0 +1,22 @@
+YENİ ONARIM AĞI VE ÇİFT BAKIŞ (EK 14) | m_guclu + m_atik, eğitim yok | hücre: yakalama / kesinlik / canlı→atık (%)
+KEŞİFSEL: çift bakış fikri yeni sahne sonucu görüldükten sonra doğdu; son sistemi değiştirmez.
+
+SABİT EŞİK 0,55
+  düzen                   eşik            doğrulama        SeaClear test        TrashCan test           yeni sahne
+  ham                     0.55    49.9 / 80.3 / 2.0    55.3 / 73.3 / 1.4    54.0 / 75.3 / 9.5    37.2 / 90.0 / 0.1
+  onarılmış               0.55    42.3 / 80.3 / 1.6    52.9 / 68.4 / 1.3    53.1 / 76.2 / 9.5    31.2 / 94.2 / 0.1
+  ham + onarılmış         0.55    52.1 / 78.0 / 2.1    57.1 / 64.6 / 1.6   55.0 / 73.1 / 10.7    40.2 / 90.4 / 0.1
+  ham + ayna (kontrol)    0.55    56.5 / 75.8 / 2.1    57.6 / 70.2 / 1.8   58.0 / 74.2 / 10.9    43.6 / 86.7 / 0.2
+  yakalama farkı, onarılmış − ham: doğrulama -7.6 [-13.7; -0.8]* | SeaClear test -2.5 [-4.9; -0.6]* | TrashCan test -0.9 [-2.7; +0.8] | yeni sahne -6.1 [-10.2; -2.8]*
+  yakalama farkı, ham + onarılmış − ham: doğrulama +2.2 [+1.6; +2.8]* | SeaClear test +1.8 [+1.0; +2.9]* | TrashCan test +1.0 [+0.3; +1.9]* | yeni sahne +3.0 [+1.3; +4.7]*
+  yakalama farkı, ham + onarılmış − ham + ayna (kontrol): doğrulama -4.4 [-9.4; -0.4]* | SeaClear test -0.5 [-1.6; +0.4] | TrashCan test -3.0 [-4.9; -1.4]* | yeni sahne -3.4 [-5.5; -0.5]*
+
+DOĞRULAMADA KURALLA SEÇİLEN EŞİK (canlı→atık <= %2)
+  düzen                   eşik            doğrulama        SeaClear test        TrashCan test           yeni sahne
+  ham                     0.55    49.9 / 80.3 / 2.0    55.3 / 73.3 / 1.4    54.0 / 75.3 / 9.5    37.2 / 90.0 / 0.1
+  onarılmış               0.40    47.4 / 76.1 / 2.0    56.5 / 62.3 / 1.6   58.0 / 70.6 / 12.0    35.1 / 92.5 / 0.1
+  ham + onarılmış         0.60    49.2 / 79.6 / 2.0    55.6 / 67.6 / 1.5    53.5 / 76.6 / 9.1    38.1 / 90.5 / 0.1
+  ham + ayna (kontrol)    0.60    54.2 / 77.2 / 2.0    56.3 / 72.9 / 1.7    56.9 / 77.1 / 9.8    41.8 / 87.6 / 0.2
+  yakalama farkı, onarılmış − ham: doğrulama -2.5 [-8.1; +3.7] | SeaClear test +1.1 [-1.4; +3.5] | TrashCan test +4.0 [+2.0; +6.5]* | yeni sahne -2.2 [-6.2; +0.8]
+  yakalama farkı, ham + onarılmış − ham: doğrulama -0.7 [-1.8; +0.6] | SeaClear test +0.3 [-0.8; +1.3] | TrashCan test -0.5 [-1.3; +0.3] | yeni sahne +0.9 [-0.8; +2.5]
+  yakalama farkı, ham + onarılmış − ham + ayna (kontrol): doğrulama -5.1 [-10.1; -0.9]* | SeaClear test -0.7 [-1.8; +0.2] | TrashCan test -3.3 [-5.1; -1.7]* | yeni sahne -3.6 [-5.9; -0.7]*

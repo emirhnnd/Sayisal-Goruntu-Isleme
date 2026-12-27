@@ -1,0 +1,17 @@
+Model: runs/detect/sc_ham_t2/weights/best.pt | veri: seaclear_ft/test | 1838 görüntü | IoU ≥ 0,5
+
+Güven eşiği 0.25
+  Atık yakalama                   50.4 %
+  Yanlış toplama (canlı/bitki)     1.0 %
+  Atık kesinliği                  76.4 %
+  Gerçek atık / canlı-bitki kutusu  2671 / 3956
+  Robot parçası atık sanıldı        1
+  Hiçbir nesneye denk gelmeyen atık alarmı  373 (0.20 / görüntü)
+
+Güven eşiği 0.50
+  Atık yakalama                   44.6 %
+  Yanlış toplama (canlı/bitki)     0.6 %
+  Atık kesinliği                  86.1 %
+  Gerçek atık / canlı-bitki kutusu  2671 / 3956
+  Robot parçası atık sanıldı        1
+  Hiçbir nesneye denk gelmeyen atık alarmı  169 (0.09 / görüntü)

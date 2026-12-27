@@ -1,0 +1,27 @@
+COU zip içeriği: 19420 dosya | türler: {'.yaml': 1, '.jpg': 9755, '.txt': 9663, '.names': 1}
+görüntü: havuz 2874, superior 3301, spicer 1826, barbados 1754 | etiket dosyası 9663
+
+ no sınıf                          nesne     havuz  superior    spicer  barbados   (görüntü sayısı: havuz/superior/spicer/barbados)
+  0 0: Unknown Instance               13         0         0         0        13   0/0/0/13
+  1 1: Scissors                     1538       708       830         0         0   576/830/0/0
+  2 2: Plastic Cup                   798         0       798         0         0   0/798/0/0
+  4 4: Fork                          771       220       551         0         0   211/551/0/0
+  5 5: Bottle                        861         0         0         0       861   0/0/0/861
+  6 6: Soda Can                      360         0         0         0       360   0/0/0/360
+  7 7: Case                           70         0         0         0        70   0/0/0/70
+  8 8: Plastic Bag                    21         0         0         0        21   0/0/0/21
+  9 9: Cup                          1257      1193         6         0        58   1008/6/0/58
+ 10 10: Goggles                      773       416       313         0        44   311/313/0/44
+ 11 11: Flipper                      708       559         0         0       149   488/0/0/83
+ 12 12: LoCo                         135         0         0         0       135   0/0/0/135
+ 13 13: Aqua                          95         0         0         0        95   0/0/0/95
+ 14 14: Pipe                          35         0         0         0        35   0/0/0/35
+ 15 15: Snorkel                     1060       739       321         0         0   212/321/0/0
+ 16 16: Spoon                        658       331       327         0         0   318/327/0/0
+ 17 17: Lure                        1826         0         0      1826         0   0/0/1826/0
+ 18 18: Screwdriver                 1482       397      1085         0         0   367/1085/0/0
+ 19 19: Car                         1708       384      1324         0         0   383/920/0/0
+ 20 20: Tripod                       795       795         0         0         0   659/0/0/0
+ 21 21: ROV                          272         0       272         0         0   0/272/0/0
+ 22 22: Knife                        643       264       379         0         0   259/379/0/0
+ 23 23: Dive Weight                   97        97         0         0         0   81/0/0/0
