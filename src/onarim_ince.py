@@ -31,7 +31,7 @@ from klasik_yontemler import gray_world_clahe  # noqa: E402
 KOK, KIRP = G.KOK, 256
 SENTETIK = Path("veri/sentetik")          # göreli yol: cv2.imread Windows'ta Türkçe karakterli tam yolu açamaz
 
-
+# UIEB'in gerçek sualtı çiftlerini okur: ham fotoğraf ve referansı.
 def uieb_oku(en_fazla):
     ham, ref = ({p.stem: p for p in (KOK / "veri/uieb" / k).rglob("*.png")} for k in ("raw", "reference"))
     adlar = sorted(set(ham) & set(ref))
@@ -48,13 +48,13 @@ def uieb_oku(en_fazla):
             cift[s] = (G.u8(I), G.u8(J))
     return cift
 
-
+# Çiftleri eğitim, doğrulama ve test diye ayırır; teste çok benzeyenleri atar.
 def bol(cift):
     ad = sorted(cift)
     np.random.default_rng(0).shuffle(ad)
     nt, nv = min(90, len(ad) // 4), min(80, len(ad) // 5)
     test, gerisi = ad[:nt], ad[nt:]
-
+    # Benzerliği ölçmek için fotoğrafın 32x32'lik küçük gri özeti.
     def iz(s):
         x = cv2.resize(cv2.cvtColor(cift[s][0], cv2.COLOR_RGB2GRAY), (32, 32), interpolation=cv2.INTER_AREA).astype(np.float32).ravel()
         x -= x.mean()
@@ -63,11 +63,11 @@ def bol(cift):
     temiz = [s for s in gerisi if (T @ iz(s)).max() < 0.90]
     return temiz[nv:], temiz[:nv], test, len(gerisi) - len(temiz)
 
-
+# Görüntüyü ağın istediği biçime çevirir (0-1 arası, kanal önde).
 def tensor(x):
     return torch.from_numpy(np.ascontiguousarray(x).transpose(2, 0, 1).copy()).float() / 255.0
 
-
+# Ham ve referanstan aynı yerin 256x256 kesitini alır, yarısını sağ-sol çevirir.
 def kesit(cift, s):
     I, J = cift[s]
     y, x = random.randint(0, I.shape[0] - KIRP), random.randint(0, I.shape[1] - KIRP)
@@ -76,11 +76,11 @@ def kesit(cift, s):
         I, J = I[:, ::-1], J[:, ::-1]
     return tensor(I), tensor(J)
 
-
+# Onarılan görüntü referansa ne kadar yakın (dB). Yüksek olması iyi.
 def psnr(a, b):
     return float(10 * np.log10(1 / max(float(np.mean((a.astype(np.float64) - b) ** 2)), 1e-10)))
 
-
+# Fotoğrafı ağdan geçirir, onarılmış hâlini ve ortalama t'yi verir.
 @torch.no_grad()
 def isle(m, im, cihaz):
     """RGB uint8 -> (onarılmış float, ortalama t)"""
@@ -89,18 +89,18 @@ def isle(m, im, cihaz):
     t, B = tam_goruntu_tahmin(m, x)
     return onar(x, t, B)[0].permute(1, 2, 0).cpu().numpy(), float(t.mean())
 
-
+# Kayıtlı ağı diskten yükler.
 def yukle(yol, cihaz):
     m = ParametreAgi(on_egitimli=False).to(cihaz)
     m.load_state_dict(torch.load(yol, map_location=cihaz)["model"])
     return m
 
-
+# Fazla kırmızıya dönmüş piksellerin yüzdesi.
 def kizarma(o):
     """Kırmızının hem yeşilden hem maviden en az %30 büyük olduğu piksel oranı (%)."""
     return 100 * float((o[..., 0] > 1.3 * np.maximum(np.maximum(o[..., 1], o[..., 2]), 0.05)).mean())
 
-
+# İnce ayar: her adımda 8 gerçek + 8 yapay örnekle eğitir, sonra testte eski ağla karşılaştırır.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tur", type=int, default=40)

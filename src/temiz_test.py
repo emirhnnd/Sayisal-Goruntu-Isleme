@@ -26,7 +26,7 @@ from ikili_model import birlestir  # noqa: E402
 KOK, TC = S.KOK, S.KOK / "veri/trashcan_yolo"
 ESIK = {"m": 0.50, "m_guclu": 0.45, "m_atik": 0.45, "ikisi birlikte": 0.55}
 
-
+# Modeli TrashCan test fotoğraflarında çalıştırır, sonucu saklar.
 def tc_tahmin(m):
     onb = KOK / "sonuclar/tahmin_son" / f"{m}_trashcan_test.json"
     if onb.exists():
@@ -44,7 +44,7 @@ def tc_tahmin(m):
     onb.write_text(json.dumps(out), encoding="utf-8")
     return out
 
-
+# Her model için yakalama, kesinlik ve canlıyı atık sanmayı %95 aralığıyla yazar.
 def tablo(baslik, etiket, tah, grup, rng):
     """etiket: {görüntü: kutular}, tah: {model: {görüntü: tahminler}}"""
     gr = sorted({grup(s) for s in etiket})
@@ -65,12 +65,12 @@ def tablo(baslik, etiket, tah, grup, rng):
         sat.append(f"  {m:14s} (eşik {ESIK[m]:.2f}): " + " | ".join(p))
     return sat
 
-
+# İki modelin birleşik sonucunu da listeye ekler.
 def ikili_ekle(t):
     t["ikisi birlikte"] = {s: birlestir(t["m_guclu"].get(s, []), t["m_atik"].get(s, [])) for s in t["m_guclu"]}
     return t
 
-
+# SeaClear'ı üç kez ölçer (tümü, eğitim karelerine yakınlar çıkınca, yalnız ayrı kayıtlar), sonra TrashCan testini.
 def main():
     import yaml
     rng = np.random.default_rng(0)

@@ -70,7 +70,7 @@ MODELLER = {  # anahtar: (ağırlık, imgsz, açıklama)
 }
 VERI_OZEL = {"640_onarim": KOK / "veri/uc_son_fiziksel"}   # bu model kendi ön işlemesiyle değerlendirilir
 
-
+# Modelin hangi veri klasöründe ölçüleceğini verir.
 def veri_dir(anahtar):
     return VERI_OZEL.get(anahtar, VERI)
 ADAYLAR = ["640", "960", "m"]             # hafiflik sırasıyla
@@ -79,17 +79,17 @@ CANLI_SINIR, FPS_SINIR, FARK_SINIR = 0.02, 25.0, 0.01
 TEKRAR = 2000
 ADLAR = {0: "trash", 1: "animal", 2: "rov"}
 
-
+# Fotoğrafın hangi çekime ait olduğunu bulan fonksiyonu hazırlar.
 def grup_fonk():
     bol = json.loads((KOK / "veri/seaclear_ft_bolunme.json").read_text(encoding="utf-8"))
-
+    # Fotoğraf adından çekim grubunu bulur.
     def g(stem):
         if stem.startswith("tc_"):
             return "tc/" + stem.split("_frame")[0]
         return bol.get(stem, {}).get("grup") or L.video(stem, "?")
     return g
 
-
+# Modeli bir kümede (doğrulama ya da test) çalıştırır, sonucu dosyada saklar.
 def tahmin(anahtar, kume):
     onb = KOK / "sonuclar/tahmin_son" / f"{anahtar}_{kume}.json"
     if onb.exists():
@@ -113,7 +113,7 @@ def tahmin(anahtar, kume):
     onb.write_text(json.dumps(out), encoding="utf-8")
     return out
 
-
+# Her eşik ve her çekim grubu için atık sayılarını çıkarır.
 def sayac(anahtar, kume, g):
     """-> M (eşik x grup x 7): tp, n, bos, gt_atik, canli, gt_canli, atiksiz_tahmin ; gruplar, görüntü sayıları"""
     gor = sorted(p.stem for p in (VERI / "images" / kume).glob("*.jpg"))
@@ -139,7 +139,7 @@ def sayac(anahtar, kume, g):
                 M[k, j, 6] += sum(x[4] == "atik" for x in t)
     return M, n_gor, n_atiksiz
 
-
+# Sayıları orana çevirir: yakalama, kesinlik, canlıyı atık sanma, boş alarm.
 def olc(M, n_gor, n_atiksiz, idx=slice(None)):
     """eşik başına: yakalama, kesinlik, canlı→atık, boş/gör, atıksız FP/gör"""
     s = M[:, idx].sum(1)
@@ -147,7 +147,7 @@ def olc(M, n_gor, n_atiksiz, idx=slice(None)):
     with np.errstate(divide="ignore", invalid="ignore"):
         return np.stack([s[:, 0] / s[:, 3], s[:, 0] / s[:, 1], s[:, 4] / s[:, 5], s[:, 2] / ng, s[:, 6] / max(na, 1)], 1)
 
-
+# Güven eşiğini seçer: canlıyı atık sanma en çok %2 olacak, yakalama en yüksek olacak.
 def esik_sec(o):
     """canlı→atık <= %2 olan eşikler arasında en yüksek yakalama. Canlı oranı hesaplanamıyorsa (NaN),
     hiç tahmin yoksa ya da en iyi yakalama 0 ise None döner: model koşulu sağlamamış sayılır."""
@@ -158,12 +158,12 @@ def esik_sec(o):
     k = int(uygun[np.argmax(o[uygun, 0])])
     return k if o[k, 0] > 0 else None
 
-
+# %2 sınırı içinde ulaşılan en yüksek yakalama.
 def egri_en_iyi(o):
     uygun = o[:, 2] <= CANLI_SINIR
     return float(np.nanmax(o[uygun, 0])) if uygun.any() else np.nan
 
-
+# Ekran kartı başka işte mi diye bakar; doluysa hız ölçümü yanlış çıkar.
 def gpu_bos_mu():
     import torch
     serbest, toplam = torch.cuda.mem_get_info()
@@ -173,7 +173,7 @@ def gpu_bos_mu():
         return False
     return True
 
-
+# Modelin saniyede kaç kare işlediğini ölçer.
 def fps_olc(anahtar, n=200):
     """Ultralytics predict (ön işleme + çıkarım + son işleme), batch 1, 10 kare ısınma, CUDA senkronizasyonu."""
     import cv2
@@ -195,16 +195,16 @@ def fps_olc(anahtar, n=200):
     torch.cuda.empty_cache()
     return 1.0 / float(np.mean(sure)), 1000 * float(np.percentile(sure, 95))
 
-
+# Modelin ağırlık dosyası var mı?
 def var(anahtar):
     return (KOK / MODELLER[anahtar][0]).exists()
 
-
+# Sonuçları tek satır yazıya çevirir.
 def satir_yaz(et, o, k):
     return (f"{et:40s} eşik {ESIKLER[k]:.2f} | yakalama %{100 * o[k, 0]:5.1f} | kesinlik %{100 * o[k, 1]:5.1f} | "
             f"canlı→atık %{100 * o[k, 2]:4.1f} | boş/gör {o[k, 3]:.2f} | atıksız gör. FP/gör {o[k, 4]:.2f}")
 
-
+# Aday modelleri doğrulama kümesinde karşılaştırır, kurala göre birini seçer.
 def secim(a):
     g = grup_fonk()
     if not gpu_bos_mu():
@@ -242,7 +242,7 @@ def secim(a):
     print("\n" + metin)
     (KOK / "sonuclar/son_model_secim.txt").write_text(metin + "\n", encoding="utf-8")
 
-
+# Sonucu %95 aralığıyla yazar (çekim grupları 2000 kez yeniden çekilir).
 def bootstrap_satir(et, M, ng, na, k, orn):
     o = olc(M, ng, na)
     dag = np.array([olc(M, ng, na, r)[k] for r in orn])
@@ -256,7 +256,7 @@ def bootstrap_satir(et, M, ng, na, k, orn):
             parca.append(f"{ad} {o[k, i]:.2f} [{lo[i]:.2f}; {hi[i]:.2f}]")
     return f"{et} (eşik {ESIKLER[k]:.2f}): " + " | ".join(parca)
 
-
+# Seçilen modeli test kümesinde ölçer; eşik doğrulamadan gelir, teste bakılarak değiştirilmez.
 def test(a):
     g = grup_fonk()
     anahtar = a.model
@@ -273,7 +273,7 @@ def test(a):
     print(metin)
     (KOK / f"sonuclar/son_model_test_{anahtar}.txt").write_text(metin + "\n", encoding="utf-8")
 
-
+# Fiziksel veri artırma işe yaradı mı: artırmalı ve artırmasız modeli karşılaştırır.
 def ablasyon(a):
     """Birincil karşılaştırma DOĞRULAMA kümesinde; test kümesindeki karşılaştırma önceden bildirilmiş ikincil
     sonuçtur. Ablasyonun sonucu hangi modelin seçileceğini DEĞİŞTİRMEZ (son model ailesi fiziksel artırmalıdır)."""
@@ -281,7 +281,7 @@ def ablasyon(a):
               "aynı ayarlar; tek fark artırma"]
     karsilastir(["640", "640_ham"], baslik, "artırmalı − artırmasız", "son_model_ablasyon.txt")
 
-
+# Onarılmış fotoğraflarla eğitmek işe yaradı mı: ham fotoğraflarla eğitilenle karşılaştırır.
 def onarim_deneyi(a):
     baslik = ["ONARIM DENEYİ: tüm görüntüler (eğitim, doğrulama, test) fiziksel ağla onarıldı | YOLO26s 640, aynı "
               "etiketler, aynı bölünme, aynı ayarlar; tek fark onarım. Deney sonuçlar görülmeden tanımlandı (19.12.2026)."]
@@ -292,7 +292,7 @@ def onarim_deneyi(a):
     (KOK / "sonuclar/son_model_onarim.txt").write_text(metin + "\n", encoding="utf-8")
     print("Yazıldı: sonuclar/son_model_onarim.txt")
 
-
+# Yeni modeli ilk modelle (m) karşılaştırır, koşulu sağlayıp sağlamadığını yazar.
 def etiket_deneyi(a, yeni="m_temiz", baslik=None, fark_adi="düzeltilmiş − mevcut etiket", dosya="son_model_etiket.txt"):
     """EK 3: tek fark eğitim etiketleri. Doğrulama/test görüntüleri ve etiketleri iki modelde de aynıdır (VERI)."""
     if not gpu_bos_mu():
@@ -315,21 +315,21 @@ def etiket_deneyi(a, yeni="m_temiz", baslik=None, fark_adi="düzeltilmiş − me
     (KOK / "sonuclar" / dosya).write_text("\n".join(satir) + "\n", encoding="utf-8")
     print(f"Yazıldı: sonuclar/{dosya}")
 
-
+# m_guclu'yu ilk modelle (m) karşılaştırır.
 def guclu_deneyi(a):
     etiket_deneyi(a, "m_guclu", ["GÜÇLENDİRİLMİŞ EĞİTİM: düzeltilmiş etiketler + hata analizine göre yeniden dengeleme | YOLO26m 640, "
                                  "aynı eğitim ayarları. Kural sonuçlar görülmeden yazıldı (22.12.2026, EK 4). Birden çok değişiklik "
                                  "birlikte yapıldı; fark tek bir nedene bağlanamaz."],
                   "güçlendirilmiş − mevcut", "son_model_guclu.txt")
 
-
+# m_guclu2'yi (SeaClear2.0 eklenmiş) m ve m_guclu ile karşılaştırır.
 def guclu2_deneyi(a):
     etiket_deneyi(a, "m_guclu2", ["GÜÇLENDİRİLMİŞ EĞİTİM + SeaClear2.0 | YOLO26m 640, aynı eğitim ayarları. Kural sonuçlar "
                                   "görülmeden yazıldı (22.12.2026, EK 5)."], "güçlendirilmiş2 − mevcut", "son_model_guclu2.txt")
     karsilastir(["m_guclu2", "m_guclu"], ["EK: SeaClear2.0 eklemenin etkisi"], "SeaClear2.0'lı − SeaClear2.0'sız",
                 "son_model_guclu2_ek.txt")
 
-
+# m_guclu3'ü (SeaClear2.0'ın yalnız baş bölümü eklenmiş) m_guclu ve m ile karşılaştırır.
 def guclu3_deneyi(a):
     """EK 6: son model kararını burası değil, src/seaclear2_test.py --sinav verir."""
     if not gpu_bos_mu():
@@ -339,7 +339,7 @@ def guclu3_deneyi(a):
     karsilastir(["m_guclu3", "m_guclu"], [b], "guclu3 − guclu", "son_model_guclu3.txt", n)
     karsilastir(["m_guclu3", "m"], [b], "guclu3 − ilk model", "son_model_guclu3_ek.txt", n)
 
-
+# m_atik'i m_guclu ile, varsa m_guclu3 ile de karşılaştırır.
 def atik_deneyi(a):
     """EK 7: karar src/seaclear2_test.py --sinav --model m_atik çıktısıyla verilir."""
     if not gpu_bos_mu():
@@ -350,7 +350,7 @@ def atik_deneyi(a):
     if var("m_guclu3"):
         karsilastir(["m_atik", "m_guclu3"], [b], "atik − guclu3", "son_model_atik_ek.txt", n)
 
-
+# m_atik2'yi m_atik ve m_guclu ile karşılaştırır.
 def atik2_deneyi(a):
     """EK 9: karar src/seaclear2_test.py --sinav --model m_atik2 çıktısı ile m_atik'in ortalaması karşılaştırılarak verilir."""
     if not gpu_bos_mu():
@@ -360,7 +360,7 @@ def atik2_deneyi(a):
     karsilastir(["m_atik2", "m_atik"], [b], "atik2 − atik", "son_model_atik2.txt", n)
     karsilastir(["m_atik2", "m_guclu"], [b], "atik2 − guclu", "son_model_atik2_ek.txt", n)
 
-
+# İki modeli aynı fotoğraflarda karşılaştırır, farkı %95 aralığıyla yazar.
 def karsilastir(cift, baslik, fark_adi, dosya, not_satiri="Sonuç model seçimini etkilemez. Tek eğitim tohumu: aralıklar "
                 "eğitim rastgeleliğini kapsamaz, sonuç keşifseldir."):
     g = grup_fonk()
@@ -387,7 +387,7 @@ def karsilastir(cift, baslik, fark_adi, dosya, not_satiri="Sonuç model seçimin
             continue
         (Ma, nga, naa), (Mh, ngh, nah) = veri[cift[0]], veri[cift[1]]
         ka, kh = esik[cift[0]], esik[cift[1]]
-
+        # Seçilen çekim gruplarında iki model arasındaki farkı hesaplar.
         def fark(idx):
             oa, oh = olc(Ma, nga, naa, idx), olc(Mh, ngh, nah, idx)
             return np.array([oa[ka, 0] - oh[kh, 0], oa[ka, 2] - oh[kh, 2], egri_en_iyi(oa) - egri_en_iyi(oh)])

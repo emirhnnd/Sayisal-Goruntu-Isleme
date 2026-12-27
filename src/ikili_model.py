@@ -24,7 +24,7 @@ KOK, MODELLER, IOU, SINAV_BAS = S.KOK, ("m_guclu", "m_atik"), 0.5, 5000
 MEVCUT = 41.4                                                    # m_guclu + m_atik, sonuclar/ikili_model.txt
 SINIF = {0: "robot", 1: "canli", 2: "canli", 3: "atik"}          # SeaClear2.0 etiketleri
 
-
+# İki modelin kutularını birleştirir: aynı yeri gösteren (IoU >= 0,5) kutulardan güveni en yüksek olan kalır.
 def birlestir(*listeler):
     """Her tahmin [x0, y0, x1, y1, sınıf, güven]."""
     son = []
@@ -33,7 +33,7 @@ def birlestir(*listeler):
             son.append(x)
     return son
 
-
+# Bir fotoğrafı her modele ayrı ayrı verir, bulunan kutuları döndürür.
 def tahmin(modeller, im, conf=0.05):
     tek = []
     for m in modeller:
@@ -42,7 +42,7 @@ def tahmin(modeller, im, conf=0.05):
                     zip(r.xyxyn.tolist(), r.cls.tolist(), r.conf.tolist())])
     return tek
 
-
+# Yeni sahnenin (SeaClear2.0'ın ayrılan son bölümü) etiketlerini ve model tahminlerini hazırlar.
 def sinav(modeller):
     """SeaClear2.0'ın ayrılmış son bölümü -> [(etiketler, [model tahminleri])]"""
     z = zipfile.ZipFile(next((KOK / "veri").glob("SeaClear2*.zip")))
@@ -60,12 +60,12 @@ def sinav(modeller):
         cikti.append((g, tahmin(modeller, im)))
     return cikti
 
-
+# Her güven eşiği için atık sayılarını çıkarır (bulunan, tahmin edilen, gerçek).
 def egri(ciftler):
     """[(etiket, tahmin)] -> eşik başına 6 sayaç"""
     return np.array([sum(np.array(L.say([x for x in t if x[5] >= e], g, "merkez"), float) for g, t in ciftler) for e in S.ESIKLER])
 
-
+# Tek modelleri ve ikili sistemi karşılaştırır, hızı ölçer, kurala göre son sistemi yazar.
 def olc(MODELLER=MODELLER, dosya="ikili_model.txt"):
     import torch
     from ultralytics import YOLO

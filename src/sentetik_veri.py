@@ -33,7 +33,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # NYU görüntülerinin kenarında beyaz/boş çerçeve var; yaygın kullanılan Eigen kırpması
 KIRP = (slice(45, 471), slice(41, 601))
 
-
+# NYU dosyasından sırayla fotoğraf, derinlik (uzaklık) haritası ve sahne adı okur.
 def nyu_oku(mat_yolu):
     """(rgb uint8 HxWx3, derinlik float32 HxW, sahne adı) üretir."""
     f = h5py.File(mat_yolu, "r")
@@ -45,13 +45,13 @@ def nyu_oku(mat_yolu):
         sahne = "".join(chr(c) for c in np.asarray(f[ref]).flatten())
         yield i, rgb[KIRP], d[KIRP], sahne
 
-
+# Aynı odanın çekimlerini tek grupta toplar; aynı oda hem eğitime hem teste düşmesin diye.
 def sahne_grubu(sahne):
     """kitchen_0028a ve kitchen_0028b aynı mekân -> aynı grup (sızıntıyı önler)."""
     m = re.match(r"^(.*_\d+)", sahne)
     return m.group(1) if m else sahne
 
-
+# Rastgele sis ya da su ayarı seçer: beta (ışığın azalma hızı) ve B (ortamın rengi).
 def parametre_sec(ortam, rng, d_ort):
     """Bir örnek için rastgele fiziksel parametreler.
 
@@ -77,7 +77,7 @@ def parametre_sec(ortam, rng, d_ort):
             B = [rng.uniform(0.0, 0.2), rng.uniform(0.5, 0.85), rng.uniform(0.35, 0.65)]
     return {"beta": [float(x) for x in beta], "B": B, "olcek": olcek}
 
-
+# Temiz fotoğrafı (J) formülle bozar: t = exp(-beta*d), I = J*t + B*(1-t).
 def boz(J, d, p):
     """J: float32 [0,1] HxWx3 (RGB), d: metre. Döner: I (HxWx3), t (HxWx3)."""
     d_eff = d[..., None] * p["olcek"]
@@ -87,12 +87,12 @@ def boz(J, d, p):
     I = J * t + B * (1.0 - t)
     return np.clip(I, 0, 1).astype(np.float32), t.astype(np.float32)
 
-
+# Görüntüyü PNG olarak kaydeder.
 def kaydet_png(yol, img01):
     yol.parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(yol), cv2.cvtColor((img01 * 255 + 0.5).astype(np.uint8), cv2.COLOR_RGB2BGR))
 
-
+# Odaları eğitim/test diye ayırır, her fotoğraftan sisli ve sualtı kopyalar üretip kaydeder.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mat", required=True)

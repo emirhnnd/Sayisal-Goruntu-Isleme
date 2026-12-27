@@ -55,13 +55,13 @@ AD = {0: "atik", 1: "canli", 2: "robot"}
 GENIS = 640
 IKILI = ["runs/detect/uc_son_m_guclu/weights/best.pt", "runs/detect/uc_son_m_atik/weights/best.pt"]
 
-
 # ------------------------------------------------------------------ yardımcılar
+# Videonun karelerini klasörde bulur, sıraya dizer.
 def kareleri_bul(klasor, video):
     dosyalar = list(Path(klasor).glob(f"{video}.mp4_*.jpg"))
     return sorted(dosyalar, key=lambda f: int(f.stem.split(".mp4_")[1]))
 
-
+# Kareyi okur, genişliği 640 pikselden büyükse küçültür.
 def oku(f):
     im = cv2.imdecode(np.fromfile(str(f), np.uint8), cv2.IMREAD_COLOR)
     h, w = im.shape[:2]
@@ -69,7 +69,7 @@ def oku(f):
         im = cv2.resize(im, (GENIS, round(h * GENIS / w)), interpolation=cv2.INTER_AREA)
     return im
 
-
+# İki kutu ne kadar örtüşüyor: kesişim alanı / birleşim alanı (0 ile 1 arası).
 def iou(a, b):
     ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
     iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
@@ -77,7 +77,7 @@ def iou(a, b):
     u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - k
     return k / u if u > 0 else 0.0
 
-
+# Karenin gerçek kutularını (etiketlerini) dosyadan okur.
 def etiket(f, h, w):
     """uc_son_art etiketleri (3 sınıf, normalize) -> [(kutu_px, sınıf)]"""
     txt = f.parent.parent.parent / "labels" / f.parent.name / f"{f.stem}.txt"
@@ -90,7 +90,7 @@ def etiket(f, h, w):
                 out.append(([(x - bw / 2) * w, (y - bh / 2) * h, (x + bw / 2) * w, (y + bh / 2) * h], c))
     return out
 
-
+# Bulunan atıkları etiketlerle karşılaştırır: kaçı doğru, kaç tahmin var, kaç gerçek atık var.
 def atik_say(tahmin, gercek):
     """Merkez ölçütü, bire bir, güveni yüksek önce. -> (doğru, tahmin, gerçek atık)"""
     gt = [k for k, c in gercek if c == 0]
@@ -108,16 +108,16 @@ def atik_say(tahmin, gercek):
                 break
     return tp, n, len(gt)
 
-
+# 3/5 kuralı: aynı nesneyi kareler boyunca izler, son 5 karenin 3'ünde görülen kutuyu onaylar.
 class Izleyici:
     """Zamansal doğrulama: sınıf içi IoU eşleşmesiyle aynı nesne izlenir; bir iz, son --pencere karenin en az
     --kalici tanesinde görülmüşse doğrulanır (pencere = kalıcı ise katı kural, ör. 3/3; pencere > kalıcı ise
     esnek kural, ör. 3/5: kısa süreli kaçırmalar izi düşürmez)."""
-
+    # Kuralın ayarlarını (kaç karede kaç kez) saklar, boş bir iz listesi açar.
     def __init__(self, kalici, pencere=None, iou_esik=0.3):
         self.kalici, self.pencere, self.iou_esik = kalici, pencere or kalici, iou_esik
         self.izler = []
-
+    # Yeni karedeki kutuları eski izlerle eşleştirir, onaylanan kutuları döndürür.
     def guncelle(self, tespitler):
         aday = sorted(((iou(iz["kutu"], d[0]), i, j) for i, iz in enumerate(self.izler)
                        for j, d in enumerate(tespitler) if iz["sinif"] == d[1]), reverse=True)
@@ -142,16 +142,16 @@ class Izleyici:
 
 ZAYIF = 0.25                                   # histerezisin alt eşiği (YOLO'nun varsayılan güven eşiği)
 
-
+# Çift eşik (Canny'deki fikir): güçlü tahmin kutuyu başlatır, zayıf tahmin sürdürür; kutu daha az yanıp söner.
 class HisterezisIzleyici(Izleyici):
     """Canny'deki çift eşik fikri, zaman boyunca: atık kutusunu yalnız güçlü tahminler (güven >= guclu) başlatır ve
     doğrular (son 5 karenin 3'ü). Doğrulanmış bir kutu, aynı yerde zayıf bir tahmin (güven >= ZAYIF) sürdükçe gösterilir.
     O karede hiç tahmin yoksa kutu çizilmez. Canlı ve robot için eşik değişmez."""
-
+    # 3/5 kuralının ayarlarına güçlü eşiği ekler.
     def __init__(self, kalici, pencere, guclu):
         super().__init__(kalici, pencere)
         self.guclu = guclu
-
+    # Aynı eşleştirmeyi yapar; onaylanmış atık kutusu, güven 0,25'e inse de ekranda kalır.
     def guncelle(self, tespitler):
         ds = [d for d in tespitler if d[2] >= self.guclu or d[1] == 0]
         aday = sorted(((iou(iz["kutu"], d[0]), i, j) for i, iz in enumerate(self.izler)
@@ -176,7 +176,7 @@ class HisterezisIzleyici(Izleyici):
                       or any(iz["gecmis"][-(self.pencere - self.kalici + 1):])]
         return [(iz["kutu"], iz["sinif"], iz["guven"]) for iz in self.izler if iz["onay"] and iz["yok"] == 0]
 
-
+# Kutuları, sınıf adını ve güven puanını karenin üstüne çizer.
 def ciz(im, kutular, kalin=2):
     for (x0, y0, x1, y1), c, s in kutular:
         p0, p1 = (int(x0), int(y0)), (int(x1), int(y1))
@@ -186,13 +186,13 @@ def ciz(im, kutular, kalin=2):
         cv2.rectangle(im, (p0[0], p0[1] - th - 6), (p0[0] + tw + 4, p0[1]), RENK[c], -1)
         cv2.putText(im, yazi, (p0[0] + 2, p0[1] - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
 
-
+# Karenin üstüne siyah şerit ve yazı koyar.
 def baslik(im, yazi):
     cv2.rectangle(im, (0, 0), (im.shape[1], 24), (0, 0, 0), -1)
     cv2.putText(im, yazi, (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
 
-
 # ------------------------------------------------------------------ modeller
+# YOLO modellerini ve onarım ağını diskten yükler.
 def modeller(a, cihaz):
     from ultralytics import YOLO
     yolo = [YOLO(str(KOK / m)) for m in ((IKILI if a.ikili else [a.model]))]
@@ -204,7 +204,7 @@ def modeller(a, cihaz):
 
 AYNA = False                                   # --ayna: kare bir de yatay çevrilmiş hâliyle modele verilir (EK 14)
 
-
+# Karede atık, canlı ve robot arar; iki model varsa kutularını birleştirir.
 def tespit(yolo, im, conf):
     d, W = [], im.shape[1]
     for m in yolo:
@@ -220,7 +220,7 @@ def tespit(yolo, im, conf):
             son.append(x)
     return son
 
-
+# Kareyi onarır; t ve B'yi her karede değil, N karede bir yeniden hesaplar.
 @torch.no_grad()
 def onarim(ag, im, durum, i, N, cihaz):
     I = torch.from_numpy(cv2.cvtColor(im, cv2.COLOR_BGR2RGB).astype(np.float32).transpose(2, 0, 1) / 255.0)
@@ -230,13 +230,13 @@ def onarim(ag, im, durum, i, N, cihaz):
     J = onar(I, durum["t"], durum["B"])[0].permute(1, 2, 0).cpu().numpy()
     return cv2.cvtColor((J * 255 + 0.5).astype(np.uint8), cv2.COLOR_RGB2BGR), float(durum["t"].mean())
 
-
+# Süre doğru ölçülsün diye ekran kartının işini bitirmesini bekler.
 def senk(cihaz):
     if cihaz == "cuda":
         torch.cuda.synchronize()
 
-
 # ------------------------------------------------------------------ ana akış
+# Ana döngü: her karede atık arar, kareyi onarır, kutuları çizer, videoya yazar ve başarıyı sayar.
 def demo(a, kareler, yolo, ag, cihaz, out_dir):
     izci = HisterezisIzleyici(a.kalici, a.pencere, a.conf) if a.histerezis else Izleyici(a.kalici, a.pencere)
     izci_o = Izleyici(a.kalici, a.pencere)
@@ -315,7 +315,7 @@ def demo(a, kareler, yolo, ag, cihaz, out_dir):
         if (i + 1) % 50 == 0:
             print(f"  {i + 1}/{len(kareler)} kare | tespit {fps:.0f} FPS", end="\r")
     yazici.release()
-
+    # Sayıları yakalama ve kesinlik yüzdesine çevirir.
     def oranlar(v):
         tp, n, gt = v
         return f"yakalama %{100 * tp / max(gt, 1):5.1f} | kesinlik %{100 * tp / max(n, 1):5.1f} | " \
@@ -346,7 +346,7 @@ def demo(a, kareler, yolo, ag, cihaz, out_dir):
     (out_dir / f"{a.video}_{a.kalici}of{a.pencere or a.kalici}{ek}.txt").write_text(metin + "\n", encoding="utf-8")
     print(f"Yazıldı: sonuclar/demo/{a.video}_{a.kalici}of{a.pencere or a.kalici}{ek}.mp4 ve .txt")
 
-
+# Yalnız hızı ölçer (FPS), video yazmaz.
 def hiz(a, kareler, yolo, ag, cihaz, out_dir):
     kareler = kareler[:min(len(kareler), 300)]
     resimler = [oku(f) for f in kareler]          # disk okuması ölçüme girmesin
@@ -371,7 +371,7 @@ def hiz(a, kareler, yolo, ag, cihaz, out_dir):
     (out_dir / f"hiz_{a.video}.txt").write_text("\n".join(satir) + "\n", encoding="utf-8")
     print(f"Yazıldı: sonuclar/demo/hiz_{a.video}.txt")
 
-
+# Komut satırındaki seçenekleri okur, demoyu ya da hız ölçümünü başlatır.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", default="Cam1_16_33_38_10_11_2020")

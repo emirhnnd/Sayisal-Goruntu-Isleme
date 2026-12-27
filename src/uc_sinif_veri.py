@@ -40,7 +40,7 @@ KOK = Path(__file__).resolve().parent.parent
 ESLE = {0: 2, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1}  # 8-15 -> 0
 ADLAR = ["trash", "animal", "rov"]
 
-
+# 16 sınıflı etiketi 3 sınıfa indirir: 0 atık, 1 canlı (bitki dahil), 2 robot.
 def etiket_cevir(kaynak, hedef):
     satirlar = []
     if kaynak.exists():
@@ -51,7 +51,7 @@ def etiket_cevir(kaynak, hedef):
                 satirlar.append(" ".join([str(ESLE.get(c, 0))] + p[1:]))
     hedef.write_text("\n".join(satirlar) + ("\n" if satirlar else ""), encoding="utf-8")
 
-
+# Gerçek fotoğrafta uzaklık bilgisi yok; üstü uzak, altı yakın sayan yapay bir harita üretir.
 def sahte_derinlik(H, W, rng):
     y = np.linspace(1.0, 0.0, H, dtype=np.float32)[:, None]        # üst = uzak
     egim = rng.uniform(0.4, 1.2)
@@ -61,7 +61,7 @@ def sahte_derinlik(H, W, rng):
     d += (gur - gur.mean()) * rng.uniform(0.2, 0.6)
     return np.clip(d, 0.1, None)
 
-
+# Eğitim fotoğrafını su formülüyle biraz daha bozar (veri artırma).
 def boz(img_bgr, rng):
     J = img_bgr[..., ::-1].astype(np.float32) / 255.0             # RGB
     H, W = J.shape[:2]
@@ -77,7 +77,7 @@ def boz(img_bgr, rng):
     I = J * t + np.asarray(B, np.float32)[None, None, :] * (1 - t)
     return (np.clip(I, 0, 1)[..., ::-1] * 255 + 0.5).astype(np.uint8)
 
-
+# Bir fotoğrafı ve etiketini yeni veri setine koyar; istenirse önce bozar.
 def ekle(kaynak_img, kaynak_lbl, hedef_kok, kume, ad, artir, rng):
     hi = hedef_kok / "images" / kume / f"{ad}.jpg"
     etiket_cevir(kaynak_lbl, hedef_kok / "labels" / kume / f"{ad}.txt")
@@ -90,7 +90,7 @@ def ekle(kaynak_img, kaynak_lbl, hedef_kok, kume, ad, artir, rng):
         except OSError:
             shutil.copy2(kaynak_img, hi)
 
-
+# TrashCan ve SeaClear'ı tek veri setinde birleştirir, sınıf sayılarını yazar.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--disarida", required=True, help="bistrina, lokrum, ... ya da 'yok' (son model)")

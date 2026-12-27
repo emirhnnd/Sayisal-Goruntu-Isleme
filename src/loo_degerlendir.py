@@ -43,7 +43,7 @@ ESIKLER = [0.25, 0.50]
 OLCUTLER = ["katı", "merkez"]
 TEKRAR = 2000
 
-
+# Sınıf adını atık, canlı ya da robota çevirir.
 def grup(ad):
     ad = str(ad)
     if ad.startswith("trash"):
@@ -52,7 +52,7 @@ def grup(ad):
         return "canli"
     return "rov"
 
-
+# İki kutu ne kadar örtüşüyor: kesişim alanı / birleşim alanı (0 ile 1 arası).
 def iou(a, b):
     ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
     iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
@@ -60,7 +60,7 @@ def iou(a, b):
     u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - k
     return k / u if u > 0 else 0.0
 
-
+# Etiket dosyasındaki kutuları okur (köşe noktaları ve sınıf).
 def etiket_oku(txt, adlar):
     out = []
     if txt.exists():
@@ -71,7 +71,7 @@ def etiket_oku(txt, adlar):
                 out.append(([x - w / 2, y - h / 2, x + w / 2, y + h / 2], grup(adlar[c])))
     return out
 
-
+# Modeli test fotoğraflarında çalıştırır; sonucu saklar, ikinci kez hesaplamaz.
 def tahmin_al(model_ad, klasor, conf=0.25):
     onb = KOK / ("sonuclar/tahmin_loo" if conf >= 0.25 else f"sonuclar/tahmin_loo_c{conf:g}") / f"{model_ad}.json"
     if onb.exists():
@@ -94,7 +94,7 @@ def tahmin_al(model_ad, klasor, conf=0.25):
     print()
     return out
 
-
+# Atık tahminlerini sayar. Merkez ölçütü: tahminin merkezi gerçek atık kutusunun içindeyse doğrudur.
 def say(tahmin, gercek, olcut):
     """-> (tp_atik, atik_tahmin, bos_alarm, gt_atik, canli_atik_sanildi, gt_canli).
     Yalnızca atık tahminleri eşleştirilir."""
@@ -129,7 +129,7 @@ def say(tahmin, gercek, olcut):
         canli += gercek[j_en][1] == "canli"
     return tp, n, bos, gt_atik, canli, gt_canli
 
-
+# Karenin hangi çekimden geldiğini adından bulur. Numaralı kareler 100'lük gruplanır; etkisi temiz_test.py'de ölçüldü.
 def video(ad, yer):
     """seaclear_bol.py ile aynı çekim gruplaması."""
     if ".mp4_" in ad:
@@ -138,7 +138,7 @@ def video(ad, yer):
         return f"{yer}/{int(ad) // 100}"
     return f"{yer}/{ad.split('_Front')[0]}"
 
-
+# Eğitimde hiç görülmeyen bir yerde ham, renk düzeltmeli ve fiziksel onarılmış görüntüyü karşılaştırır.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--yer", default="marseille")
@@ -174,7 +174,7 @@ def main():
                     d[(e, o)] = m
             sayac[y][t or "_t0"] = d
             print(f"{ad}: tamam")
-
+    # Sayıları orana çevirir: yakalama, kesinlik, boş alarm, canlıyı atık sanma.
     def olc(m):  # m: (6,) toplam -> yakalama, kesinlik, bos/goruntu, canlı atık sanıldı
         tp, n, bos, gt, cn, gcn = m
         return np.array([tp / gt if gt else np.nan, tp / n if n else np.nan, bos / len(goruntuler),

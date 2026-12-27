@@ -39,7 +39,7 @@ TURUNCU, KIRMIZI, YESIL = (0, 140, 255), (50, 50, 235), (90, 210, 60)
 GUCLU, ZAYIF = 0.35, 0.175                                        # YOLO: başlatan güven, sürdüren güven (yarısı)
 ALT = 150                                                         # alt şeridin yüksekliği
 
-
+# Yolun ufkunu bulur: Canny kenarları + Hough doğruları, sol ve sağ şeridin kesiştiği nokta.
 def ufuk_noktasi(im):
     """Sol ve sağ şerit çizgisinin kesiştiği yer; bulunamazsa None."""
     g = cv2.cvtColor(cv2.resize(im, (W // 2, H // 2), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
@@ -58,7 +58,7 @@ def ufuk_noktasi(im):
     x = (n2 - n1) / (m1 - m2)
     return 2 * x, 2 * (m1 * x + n1)
 
-
+# Çevresinden belirgin parlak lekeleri (olası farları) bulur.
 def isiklar(im):
     """Çevresinden belirgin parlak lekeler: [(x, y, sol, üst, sağ, alt, tepe)]"""
     g = im[BANT[0]:BANT[1]].astype(np.float32).max(2)
@@ -73,13 +73,13 @@ def isiklar(im):
             out.append((m[i][0], m[i][1] + BANT[0], x, y + BANT[0], x + w, y + h + BANT[0], tepe))
     return out
 
-
+# Far uyarısı: ufuktaki ışık son 5 karenin 3'ünde görülürse uyarı verir.
 class Uyari:
     """Ufuk noktasında 3/5 kuralıyla uyarı başlatır, sonra ışığı büyüdükçe izler."""
-
+    # Uyarıyı boş başlatır.
     def __init__(self):
         self.gecmis, self.kutu, self.tepe, self.genis, self.yok = deque(maxlen=PENCERE), None, 0.0, 0.0, 0
-
+    # Yeni karedeki ışıklara bakar; uyarı başladıysa ışığı büyüdükçe izler.
     def guncelle(self, L, ufuk):
         if self.kutu is None:
             yakin = [p for p in L if abs(p[0] - ufuk[0]) <= DX and abs(p[1] - ufuk[1]) <= DY]
@@ -107,14 +107,14 @@ class Uyari:
             self.gecmis.clear()
         return False
 
-
+# Bir YOLO'nun aracı ne zaman gördüğünü izler (3/5 kuralı + çift eşik).
 class Gorme:
     """Bir YOLO'nun aracı görmesi: 3/5 kuralıyla başlar, güven yarıya inse de sürer (histerezis)."""
-
+    # YOLO modelini yükler.
     def __init__(self, yol):
         from ultralytics import YOLO
         self.yolo, self.son5, self.kutu, self.yok, self.ilk, self.anlar = YOLO(str(yol)), deque(maxlen=PENCERE), None, 0, None, []
-
+    # Karede araç arar, ilk gördüğü saniyeyi kaydeder.
     def guncelle(self, im, sn):
         b = self.yolo.predict(im, conf=ZAYIF, imgsz=640, classes=[2, 5, 7], verbose=False)[0].boxes
         T = [(k, g) for k, g in zip(b.xyxy.tolist(), b.conf.tolist())]
@@ -136,7 +136,7 @@ class Gorme:
                 self.son5.clear()
         return False
 
-
+# Sisi azaltır; B'yi kareler arasında yumuşatır ki parlaklık titremesin.
 @torch.no_grad()
 def onarim(ag, im, durum, cihaz):
     """Ağ t ve B'yi 640 pikselde tahmin eder; B kareler arasında yumuşatılır (parlaklık titremesin)."""
@@ -147,11 +147,11 @@ def onarim(ag, im, durum, cihaz):
     J = onar(x, t, durum["B"])[0].permute(1, 2, 0).cpu().numpy()
     return cv2.cvtColor((J * 255 + 0.5).astype(np.uint8), cv2.COLOR_RGB2BGR)
 
-
+# Görüntünün üstüne yazı yazar.
 def yaz(im, metin, yer, boy, renk=(255, 255, 255), kalin=2):
     cv2.putText(im, metin, yer, cv2.FONT_HERSHEY_SIMPLEX, boy, renk, kalin, cv2.LINE_AA)
 
-
+# Aracın ya da ışığın çevresine kutu çizer.
 def cerceve(im, k, renk, ad=None):
     x0, y0, x1, y1 = map(int, k)
     cv2.rectangle(im, (x0, y0), (x1, y1), renk, 5, cv2.LINE_AA)
@@ -159,7 +159,7 @@ def cerceve(im, k, renk, ad=None):
         cv2.rectangle(im, (x0 - 2, y0 - 40), (x0 + 19 * len(ad) + 14, y0), renk, -1)
         yaz(im, ad, (x0 + 6, y0 - 10), 1.0, kalin=2)
 
-
+# Demo ekranını kurar: solda ham, sağda sisi azaltılmış görüntü, altta durum şeridi.
 def ekran(ham, J, u, ufuk, hazir, bizim, sn, t_far):
     """Üstte iki panel (960x540), altta durum satırı."""
     ham, sag = ham.copy(), J.copy()
@@ -203,14 +203,14 @@ def ekran(ham, J, u, ufuk, hazir, bizim, sn, t_far):
     yaz(alt, f"{sn:5.1f} sn", (W - 190, 88), 1.0)
     return np.vstack([np.hstack([ham, sag]), alt])
 
-
+# Videoyu yazar, uyarı anını ağır çekime alır.
 class Yazici:
     """Kareleri 0,5 sn bekletip yazar; uyarı gelince bekleyenler ve sonraki SONRA sn ağır çekim olur."""
-
+    # Çıktı videosunu açar.
     def __init__(self, yol, fps, yavas):
         self.v = cv2.VideoWriter(str(yol), cv2.VideoWriter_fourcc(*"mp4v"), fps, (W, H // 2 + ALT))
         self.fps, self.yavas, self.sira, self.kalan, self.son = fps, yavas, deque(), 0, None
-
+    # Kareyi sıraya koyar; uyarı geldiyse ağır çekimi başlatır.
     def ekle(self, kare, uyari, degisti=False):
         if uyari and self.yavas > 1:
             self.sira = deque((k, self.yavas, True) for k, _, _ in self.sira)
@@ -219,7 +219,7 @@ class Yazici:
         self.kalan -= 1
         if len(self.sira) > ONCE * self.fps:
             self.yaz()
-
+    # Sıradaki kareyi videoya yazar, ağır çekimde ara kareler üretir.
     def yaz(self):
         kare, n, karistir = self.sira.popleft()
         for j in range(1, n + 1):
@@ -230,13 +230,13 @@ class Yazici:
                 yaz(k, f"AGIR CEKIM {n}x", (W // 2 - 218, 26), 0.75)
             self.v.write(k)
         self.son = kare
-
+    # Kalan kareleri yazar, videoyu kapatır.
     def bitir(self):
         while self.sira:
             self.yaz()
         self.v.release()
 
-
+# Videoyu baştan sona işler, sonuç videosunu ve özetini kaydeder.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dosya", default="veri/86900-594991412.mp4")

@@ -24,12 +24,12 @@ from ag_model import ParametreAgi, SentetikVeri, onar, satirlari_oku, tam_gorunt
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-
+# Onarılan görüntü referansa ne kadar yakın (dB). Yüksek olması iyi.
 def psnr(a, b):
     mse = F.mse_loss(a, b, reduction="none").flatten(1).mean(1).clamp(min=1e-10)
     return 10 * torch.log10(1 / mse)
 
-
+# Ağı doğrulama görüntülerinde dener: PSNR, t hatası ve B hatası.
 @torch.no_grad()
 def dogrula(model, yukleyici, cihaz):
     model.eval()
@@ -43,7 +43,7 @@ def dogrula(model, yukleyici, cihaz):
     model.train()
     return torch.cat(ps).mean().item(), torch.cat(tm).mean().item(), torch.cat(bm).mean().item()
 
-
+# Eğitim döngüsü: tahmin et, hatayı hesapla, ağırlıkları düzelt; en iyi turu kaydet.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--veri", default="veri/sentetik")
